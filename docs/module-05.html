@@ -1,0 +1,264 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-09-10T12:55:01.371479"><title>Module 5 : Redis : cache et sessions | CDA stack PHP</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-la-mise-en-place-du-chef","level":0,"title":"Introduction : La mise en place du chef","anchor":"#introduction-la-mise-en-place-du-chef"},{"id":"l-essentiel-mettre-en-cache-notre-liste-d-articles","level":0,"title":"L\u0027essentiel : Mettre en cache notre liste d\u0027articles","anchor":"#l-essentiel-mettre-en-cache-notre-liste-d-articles"},{"id":"pour-aller-plus-loin-invalidation-du-cache","level":0,"title":"Pour aller plus loin : Invalidation du cache","anchor":"#pour-aller-plus-loin-invalidation-du-cache"},{"id":"tp-int-gration-compl-te-du-cache-avec-invalidation","level":0,"title":"TP : Intégration complète du cache avec invalidation","anchor":"#tp-int-gration-compl-te-du-cache-avec-invalidation"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"projets-pour-s-entra-ner","level":0,"title":"Projets pour s\u0027entraîner","anchor":"#projets-pour-s-entra-ner"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 5 : Redis : cache et sessions | CDA stack PHP"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA stack PHP Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 5 : Redis : cache et sessions | CDA stack PHP"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05.html#webpage",
+    "url": "writerside-documentation/module-05.html",
+    "name": "Module 5 : Redis : cache et sessions | CDA stack PHP",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA stack PHP Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05" data-main-title="Module 5 : Redis : cache et sessions" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA stack PHP  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05" id="module-05.md">Module 5 : Redis : cache et sessions</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="-8fykt9_11">&Agrave; la fin de ce module, vous serez capable de :</p><ul class="list _bullet" id="-8fykt9_12"><li class="list__item" id="-8fykt9_13"><p id="-8fykt9_18"><span class="control" id="-8fykt9_19">Expliquer</span> le r&ocirc;le de Redis en tant que syst&egrave;me de cache en m&eacute;moire.</p></li><li class="list__item" id="-8fykt9_14"><p id="-8fykt9_20"><span class="control" id="-8fykt9_21">Configurer</span> votre application Symfony pour qu'elle communique avec un serveur Redis.</p></li><li class="list__item" id="-8fykt9_15"><p id="-8fykt9_22"><span class="control" id="-8fykt9_23">Mettre en cache</span> le r&eacute;sultat de requ&ecirc;tes co&ucirc;teuses (comme des appels &agrave; la base de donn&eacute;es) pour am&eacute;liorer les performances.</p></li><li class="list__item" id="-8fykt9_16"><p id="-8fykt9_24"><span class="control" id="-8fykt9_25">D&eacute;finir</span> une strat&eacute;gie d'expiration et d'invalidation du cache.</p></li><li class="list__item" id="-8fykt9_17"><p id="-8fykt9_26"><span class="control" id="-8fykt9_27">Utiliser</span> Redis pour stocker les sessions utilisateurs (notion avanc&eacute;e).</p></li></ul></section><section class="chapter"><h2 id="introduction-la-mise-en-place-du-chef" data-toc="introduction-la-mise-en-place-du-chef">Introduction : La mise en place du chef</h2><p id="-8fykt9_28">Retournons dans notre restaurant. Le plat du jour est un succ&egrave;s. Pour chaque commande, le chef doit hacher un oignon, presser un ail et ciseler du persil. Il fait des dizaines d'allers-retours vers le garde-manger pour ces ingr&eacute;dients de base. C'est lent et r&eacute;p&eacute;titif.</p><p id="-8fykt9_29">Que fait un vrai chef pour s'organiser ? Il fait sa <span class="control" id="-8fykt9_31">&quot;mise en place&quot;</span>. Avant le service, il pr&eacute;pare tous ses ingr&eacute;dients courants dans de petits bols qu'il garde &agrave; port&eacute;e de main sur son plan de travail. Quand une commande arrive, il n'a plus qu'&agrave; piocher dedans. Le service est incroyablement plus rapide.</p><p id="-8fykt9_30"><span class="control" id="-8fykt9_32">Redis</span>, c'est exactement &ccedil;a : la station de mise en place de votre application. C'est une base de donn&eacute;es <span class="control" id="-8fykt9_33">en m&eacute;moire</span>, ce qui la rend des milliers de fois plus rapide que PostgreSQL qui doit lire sur le disque dur. On va y stocker les &quot;plats&quot; (les r&eacute;ponses JSON) d&eacute;j&agrave; pr&eacute;par&eacute;s pour les requ&ecirc;tes les plus fr&eacute;quentes. Lorsqu'une de ces requ&ecirc;tes arrivera, au lieu de tout recalculer et d'aller en base de donn&eacute;es, Symfony servira directement le plat depuis le comptoir Redis. R&eacute;sultat : une application beaucoup plus r&eacute;active !</p></section><section class="chapter"><h2 id="l-essentiel-mettre-en-cache-notre-liste-d-articles" data-toc="l-essentiel-mettre-en-cache-notre-liste-d-articles">L'essentiel : Mettre en cache notre liste d'articles</h2><section class="chapter"><h3 id="1-ajouter-redis-notre-environnement-docker" data-toc="1-ajouter-redis-notre-environnement-docker">1. Ajouter Redis &agrave; notre environnement Docker</h3><p id="-8fykt9_38">Comme pour PostgreSQL, nous allons lancer Redis dans un conteneur Docker. C'est la mani&egrave;re la plus simple et la plus propre de proc&eacute;der.</p><p id="-8fykt9_39">Modifiez votre fichier <code class="code" id="-8fykt9_42">docker-compose.yml</code> pour y ajouter le service Redis :</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml
+version: '3.8'
+
+services:
+  database:
+    image: postgres:16-alpine
+    # ... (la configuration de postgres ne change pas)
+    environment:
+    # ...
+    ports:
+      - &quot;5432:5432&quot;
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # On ajoute notre service de cache
+  cache:
+    image: redis:7-alpine
+    ports:
+      - &quot;6379:6379&quot;
+
+volumes:
+  db_data:
+</div><section class="procedure-steps"><h3 id="-8fykt9_41" data-toc="-8fykt9_41">Lancer le service Redis</h3><ol class="list _decimal"><li class="list__item" id="-8fykt9_43"><p>Ouvrez votre terminal &agrave; la racine du projet. Si vos conteneurs tournent d&eacute;j&agrave;, arr&ecirc;tez-les avec <code class="code" id="-8fykt9_45">docker-compose down</code>.</p></li><li class="list__item" id="-8fykt9_44"><p>Relancez l'ensemble de vos services avec la nouvelle configuration : </p><div class="code-block" data-lang="bash">
+        docker-compose up -d
+        </div><p> Docker va d&eacute;marrer PostgreSQL ET Redis. Votre &quot;garde-manger&quot; et votre &quot;comptoir de service rapide&quot; sont maintenant op&eacute;rationnels.</p></li></ol></section></section><section class="chapter"><h3 id="2-configurer-symfony-pour-utiliser-redis" data-toc="2-configurer-symfony-pour-utiliser-redis">2. Configurer Symfony pour utiliser Redis</h3><p id="-8fykt9_47">Maintenant que le service Redis est disponible, nous devons dire &agrave; Symfony comment s'y connecter et comment l'utiliser.</p><ol class="list _decimal" id="-8fykt9_48" type="1"><li class="list__item" id="-8fykt9_50"><p id="-8fykt9_53"><span class="control" id="-8fykt9_55">Installer les d&eacute;pendances</span>: Nous avons besoin du composant <code class="code" id="-8fykt9_56">cache</code> de Symfony et d'une librairie PHP pour parler &agrave; Redis (nous utiliserons <code class="code" id="-8fykt9_57">predis</code>).</p><div class="code-block" data-lang="bash">
+composer require symfony/cache predis/predis
+</div></li><li class="list__item" id="-8fykt9_51"><p id="-8fykt9_58"><span class="control" id="-8fykt9_61">Configurer le <code class="code" id="-8fykt9_62">.env.local</code></span>: Ajoutez une variable d'environnement pour l'URL de connexion &agrave; Redis.</p><div class="code-block" data-lang="none">
+# .env.local
+# ... autres variables
+
+###&gt; predis/predis ###
+REDIS_URL=&quot;redis://127.0.0.1:6379&quot;
+###&lt; predis/predis ###
+</div><p id="-8fykt9_60">Cette ligne dit &agrave; Symfony : &quot;Le serveur Redis se trouve &agrave; l'adresse 127.0.0.1 (notre machine locale) sur le port 6379&quot;.</p></li><li class="list__item" id="-8fykt9_52"><p id="-8fykt9_63"><span class="control" id="-8fykt9_65">Configurer le pool de cache</span>: Nous devons dire &agrave; Symfony d'utiliser cette connexion Redis pour son syst&egrave;me de cache. Symfony g&egrave;re cela dans le fichier <code class="code" id="-8fykt9_66">config/packages/cache.yaml</code>.</p><div class="code-block" data-lang="yaml">
+# config/packages/cache.yaml
+framework:
+    cache:
+        # L'adaptateur de cache par défaut de notre application utilisera Redis
+        app: cache.adapter.redis
+
+        # Définition de la connexion à Redis
+        pools:
+            cache.app:
+                adapter: cache.adapter.redis
+                provider: '%env(REDIS_URL)%'
+</div></li></ol><p id="-8fykt9_49">C'est tout ! Symfony est maintenant configur&eacute; pour utiliser Redis comme syst&egrave;me de cache principal.</p></section><section class="chapter"><h3 id="3-mettre-en-cache-la-liste-des-articles" data-toc="3-mettre-en-cache-la-liste-des-articles">3. Mettre en cache la liste des articles</h3><p id="-8fykt9_67">Nous allons modifier notre <code class="code" id="-8fykt9_73">ArticleController</code> pour mettre en cache la liste des articles. Le principe est le suivant :</p><ol class="list _decimal" id="-8fykt9_68" type="1"><li class="list__item" id="-8fykt9_74"><p id="-8fykt9_77">On demande au cache : &quot;As-tu un &eacute;l&eacute;ment avec la cl&eacute; 'articles_list' ?&quot;</p></li><li class="list__item" id="-8fykt9_75"><p id="-8fykt9_78"><span class="control" id="-8fykt9_79">Si oui (Cache Hit)</span>: On le r&eacute;cup&egrave;re et on le retourne directement. C'est ultra rapide.</p></li><li class="list__item" id="-8fykt9_76"><p id="-8fykt9_80"><span class="control" id="-8fykt9_81">Si non (Cache Miss)</span>: On ex&eacute;cute la logique normale (appel &agrave; la base de donn&eacute;es), on stocke le r&eacute;sultat dans le cache pour la prochaine fois, et on le retourne.</p></li></ol><p id="-8fykt9_69">Le composant Cache de Symfony rend cela incroyablement simple gr&acirc;ce &agrave; la m&eacute;thode <code class="code" id="-8fykt9_82">get()</code>.</p><div class="code-block" data-lang="php">
+// src/Controller/Api/ArticleController.php
+// ...
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+
+#[Route('/api')]
+class ArticleController extends AbstractController
+{
+    #[Route('/articles', name: 'api_articles_list', methods: ['GET'])]
+    public function list(
+        ArticleRepository $articleRepository, 
+        CacheInterface $cache // 1. On injecte le service de cache
+    ): JsonResponse
+    {
+        // 2. On utilise la méthode get() du cache
+        $articlesData = $cache-&gt;get('articles_list', function (ItemInterface $item) use ($articleRepository) {
+            // Cette fonction ne sera exécutée que si 'articles_list' n'est pas dans le cache
+            
+            // 3. On définit une durée de vie pour cet élément de cache
+            $item-&gt;expiresAfter(3600); // 1 heure
+
+            // 4. C'est notre logique habituelle pour récupérer et formater les données
+            $articles = $articleRepository-&gt;findAll();
+            $data = [];
+            foreach ($articles as $article) {
+                $data[] = [
+                    'id' =&gt; $article-&gt;getId(),
+                    'title' =&gt; $article-&gt;getTitle(),
+                    // ... autres champs
+                    'category' =&gt; $article-&gt;getCategory()-&gt;getName(),
+                ];
+            }
+            return $data; // Le résultat est automatiquement mis en cache
+        });
+
+        return $this-&gt;json($articlesData);
+    }
+    // ...
+}
+</div><p id="-8fykt9_71">La premi&egrave;re fois que vous appellerez <code class="code" id="-8fykt9_83">/api/articles</code>, la r&eacute;ponse prendra un certain temps (disons 200ms). Les fois suivantes, pendant une heure, la r&eacute;ponse sera quasi instantan&eacute;e (peut-&ecirc;tre 5ms) car elle viendra directement de Redis !</p><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="489px" preserveAspectRatio="none" style="width:689px;height:489px;background:#FFFFFF;" version="1.1" viewBox="0 0 689 489" width="689px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="221.1289" rx="3.5" ry="3.5" style="stroke:#696969;stroke-width:1.0;" width="545.5" x="133" y="143.1094"/><line style="stroke:#696969;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="185" x2="185" y1="67.4883" y2="410.5488"/><line style="stroke:#696969;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="477.5" x2="477.5" y1="67.4883" y2="410.5488"/><line style="stroke:#696969;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="604.5" x2="604.5" y1="67.4883" y2="410.5488"/><rect fill="#FF6347" height="30.4883" rx="3.5" ry="3.5" style="stroke:#454645;stroke-width:1.5;" width="84" x="143" y="36"/><text fill="#FFFFFF" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="70" x="150" y="56.5352">Controller</text><rect fill="#FF6347" height="30.4883" rx="3.5" ry="3.5" style="stroke:#454645;stroke-width:1.5;" width="84" x="143" y="409.5488"/><text fill="#FFFFFF" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="70" x="150" y="430.084">Controller</text><rect fill="#FF6347" height="30.4883" rx="3.5" ry="3.5" style="stroke:#454645;stroke-width:1.5;" width="107" x="424.5" y="36"/><text fill="#FFFFFF" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="431.5" y="56.5352">Cache (Redis)</text><rect fill="#FF6347" height="30.4883" rx="3.5" ry="3.5" style="stroke:#454645;stroke-width:1.5;" width="107" x="424.5" y="409.5488"/><text fill="#FFFFFF" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93" x="431.5" y="430.084">Cache (Redis)</text><text fill="#454645" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="121" x="541.5" y="64.5352">Database (PGSQL)</text><path d="M587,15 C587,5 605,5 605,5 C605,5 623,5 623,15 L623,41 C623,51 605,51 605,51 C605,51 587,51 587,41 L587,15 " fill="#00FFFF" style="stroke:#454645;stroke-width:1.5;"/><path d="M587,15 C587,25 605,25 605,25 C605,25 623,25 623,15 " fill="none" style="stroke:#454645;stroke-width:1.5;"/><text fill="#454645" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="121" x="541.5" y="423.084">Database (PGSQL)</text><path d="M587,436.0371 C587,426.0371 605,426.0371 605,426.0371 C605,426.0371 623,426.0371 623,436.0371 L623,462.0371 C623,472.0371 605,472.0371 605,472.0371 C605,472.0371 587,472.0371 587,462.0371 L587,436.0371 " fill="#00FFFF" style="stroke:#454645;stroke-width:1.5;"/><path d="M587,436.0371 C587,446.0371 605,446.0371 605,446.0371 C605,446.0371 623,446.0371 623,436.0371 " fill="none" style="stroke:#454645;stroke-width:1.5;"/><polygon fill="#454645" points="173,94.7988,183,98.7988,173,102.7988,177,98.7988" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;" x1="0" x2="179" y1="98.7988" y2="98.7988"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="7" y="94.0566">Requ&#234;te GET /api/articles</text><polygon fill="#454645" points="466,124.1094,476,128.1094,466,132.1094,470,128.1094" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;" x1="185" x2="472" y1="128.1094" y2="128.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="127" x="192" y="123.3672">get('articles_list', ...)</text><path d="M136.5,143.1094 L195,143.1094 L195,150.4199 L185,160.4199 L133,160.4199 L133,146.6094 A3.5,3.5 0 0 1 136.5,143.1094 " fill="#EEEEEE" style="stroke:#696969;stroke-width:1.5;"/><rect fill="none" height="221.1289" rx="3.5" ry="3.5" style="stroke:#696969;stroke-width:1.0;" width="545.5" x="133" y="143.1094"/><text fill="#454645" font-family="sans-serif" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="148" y="156.6777">alt</text><text fill="#696969" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="62" x="210" y="155.7441">[Cache Hit]</text><polygon fill="#454645" points="196,177.7305,186,181.7305,196,185.7305,192,181.7305" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="190" x2="477" y1="181.7305" y2="181.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="187" x="202" y="176.9883">Renvoie les donn&#233;es en cache</text><line style="stroke:#696969;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="133" x2="678.5" y1="190.7305" y2="190.7305"/><text fill="#696969" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacing" textLength="71" x="138" y="201.3652">[Cache Miss]</text><polygon fill="#454645" points="593,221.9961,603,225.9961,593,229.9961,597,225.9961" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;" x1="185" x2="599" y1="225.9961" y2="225.9961"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="50" x="192" y="221.2539">findAll()</text><polygon fill="#454645" points="196,251.3066,186,255.3066,196,259.3066,192,255.3066" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="190" x2="604" y1="255.3066" y2="255.3066"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="121" x="202" y="250.5645">Renvoie les articles</text><line style="stroke:#454645;stroke-width:1.0;" x1="185" x2="227" y1="284.6172" y2="284.6172"/><line style="stroke:#454645;stroke-width:1.0;" x1="227" x2="227" y1="284.6172" y2="297.6172"/><line style="stroke:#454645;stroke-width:1.0;" x1="186" x2="227" y1="297.6172" y2="297.6172"/><polygon fill="#454645" points="196,293.6172,186,297.6172,196,301.6172,192,297.6172" style="stroke:#454645;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="130" x="192" y="279.875">Formate les donn&#233;es</text><polygon fill="#454645" points="466,322.9277,476,326.9277,466,330.9277,470,326.9277" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;" x1="185" x2="472" y1="326.9277" y2="326.9277"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="192" y="322.1855">Stocke le r&#233;sultat</text><polygon fill="#454645" points="196,352.2383,186,356.2383,196,360.2383,192,356.2383" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="190" x2="477" y1="356.2383" y2="356.2383"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="269" x="202" y="351.4961">Renvoie les donn&#233;es fra&#238;chement calcul&#233;es</text><polygon fill="#454645" points="676.5,388.5488,686.5,392.5488,676.5,396.5488,680.5,392.5488" style="stroke:#454645;stroke-width:1.0;"/><line style="stroke:#454645;stroke-width:1.0;" x1="185" x2="682.5" y1="392.5488" y2="392.5488"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="88" x="192" y="387.8066">R&#233;ponse JSON</text><!--SRC=[ZL5DJyCm3BtdLvXUragik- -0n5eOGdokt2SlzLX4bfJ4tNyg1_v4_nXfkrM0E92J_VoUdnsVyOxs10UrSMXOY0eTAwcga42KMSFEQaqk0lIG_QgYt174AogLJmP2XuWI6JVe2QBy5CLFo-BvRY3b2o6c5v3175RqNhSVJB2yUe4PLchMzzVaHGOTftUOmojnF3cLrbfvdfn3cgQ9GCr7rerY0U4DsNHqC0Uh288EIcjCsuI03CX-Kj9Xja5mhxmVz9rnlWZQhJBbfTPnqkC1-glfEF2exHZNrksHVzf-OnpNAjZAjuu4hcryhHd_lSBMOVifkzE5IqZKijQz1vbo-BgWQvlAch3WRV7u8Bu0]--></g></svg></div></section><section class="chapter"><h3 id="exercice-1-mettre-en-cache-la-vue-d-un-article" data-toc="exercice-1-mettre-en-cache-la-vue-d-un-article">Exercice 1 : Mettre en cache la vue d'un article</h3><p id="-8fykt9_84"><span class="control" id="-8fykt9_86">&Eacute;nonc&eacute;</span>: En vous inspirant de la m&eacute;thode <code class="code" id="-8fykt9_87">list()</code>, modifiez la m&eacute;thode <code class="code" id="-8fykt9_88">show(int $id, ...)</code> de votre <code class="code" id="-8fykt9_89">ArticleController</code> pour mettre en cache chaque article individuellement. La cl&eacute; de cache doit &ecirc;tre dynamique et inclure l'ID de l'article (par exemple, <code class="code" id="-8fykt9_90">article_show_{id}</code>).</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="php">
+// src/Controller/Api/ArticleController.php
+
+// ...
+
+#[Route('/articles/{id}', name: 'api_article_show', methods: ['GET'])]
+public function show(
+    int $id, 
+    ArticleRepository $articleRepository,
+    CacheInterface $cache // Ne pas oublier d'injecter le service
+): JsonResponse
+{
+    // La clé est dynamique pour chaque article
+    $cacheKey = &quot;article_show_&quot; . $id;
+
+    $articleData = $cache-&gt;get($cacheKey, function (ItemInterface $item) use ($id, $articleRepository) {
+        $item-&gt;expiresAfter(3600);
+
+        $article = $articleRepository-&gt;find($id);
+
+        if (!$article) {
+            // Important : on ne met pas en cache une erreur &quot;Not Found&quot; de cette manière.
+            // On pourrait retourner une valeur spéciale ou lever une exception.
+            // Pour l'instant, on retourne null et on le gère à l'extérieur.
+            return null;
+        }
+
+        // Transformation de l'objet en tableau
+        return [
+            'id' =&gt; $article-&gt;getId(),
+            'title' =&gt; $article-&gt;getTitle(),
+            'slug' =&gt; $article-&gt;getSlug(),
+            'content' =&gt; $article-&gt;getContent(),
+            'createdAt' =&gt; $article-&gt;getCreatedAt()-&gt;format('Y-m-d H:i:s'),
+            'category' =&gt; $article-&gt;getCategory()-&gt;getName(),
+        ];
+    });
+
+    if ($articleData === null) {
+        return $this-&gt;json(
+            ['message' =&gt; &quot;L'article avec l'id $id n'a pas été trouvé.&quot;],
+            Response::HTTP_NOT_FOUND
+        );
+    }
+
+    return $this-&gt;json($articleData);
+}
+</div></div></div></section></section></section><section class="chapter"><h2 id="pour-aller-plus-loin-invalidation-du-cache" data-toc="pour-aller-plus-loin-invalidation-du-cache">Pour aller plus loin : Invalidation du cache</h2><p id="-8fykt9_92">Mettre des donn&eacute;es en cache, c'est bien. Savoir quand les supprimer, c'est le plus difficile.</p><aside class="prompt" data-type="tip" data-title="" id="-8fykt9_93"><p id="-8fykt9_100">&quot;Il n'y a que deux choses difficiles en informatique : l'invalidation de cache et nommer les choses.&quot; &mdash; Phil Karlton</p></aside><p id="-8fykt9_94"><span class="control" id="-8fykt9_101">Le probl&egrave;me</span>: Imaginez que vous cr&eacute;ez un nouvel article. Votre liste d'articles en cache (<code class="code" id="-8fykt9_102">articles_list</code>) est maintenant obsol&egrave;te ! Elle ne contient pas le nouvel article. Elle restera incorrecte jusqu'&agrave; son expiration (dans une heure).</p><p id="-8fykt9_95"><span class="control" id="-8fykt9_103">La solution</span>: L'invalidation. Quand un &eacute;v&eacute;nement se produit (cr&eacute;ation, modification, suppression d'un article), nous devons explicitement dire au cache de supprimer les cl&eacute;s qui ne sont plus valides.</p><div class="code-block" data-lang="php">
+// Dans ArticleController.php
+
+// ...
+use Symfony\Contracts\Cache\CacheInterface; // CacheInterface standard
+use Symfony\Contracts\Cache\TagAwareCacheInterface; // Interface pour le cache avec tags
+
+#[Route('/api')]
+class ArticleController
+{
+    // ...
+
+    #[Route('/articles', name: 'api_article_create', methods: ['POST'])]
+    public function create(
+        // ... autres services
+        TagAwareCacheInterface $cache // On utilise l'interface TagAware
+    ): JsonResponse
+    {
+        // ... (Logique pour créer un nouvel article avec Doctrine)
+        // $entityManager-&gt;persist($newArticle);
+        // $entityManager-&gt;flush();
+
+        // Une fois l'article créé, on invalide le cache de la liste
+        $cache-&gt;invalidateTags(['articles_list_cache']);
+
+        // ... (Retourner la réponse JSON 201 Created)
+    }
+}
+</div><p id="-8fykt9_97">Pour que cela fonctionne, il faut associer un &quot;tag&quot; (une &eacute;tiquette) &agrave; notre &eacute;l&eacute;ment de cache :</p><div class="code-block" data-lang="php">
+// Dans la méthode list()
+
+$articlesData = $cache-&gt;get('articles_list', function (ItemInterface $item) use ($articleRepository) {
+    // ...
+    $item-&gt;tag('articles_list_cache'); // On attache une étiquette
+    // ...
+    return $data;
+});
+</div><p id="-8fykt9_99">Maintenant, &agrave; chaque fois qu'on cr&eacute;e un article, on demande au cache de supprimer tous les &eacute;l&eacute;ments qui portent l'&eacute;tiquette <code class="code" id="-8fykt9_104">articles_list_cache</code>. Au prochain appel &agrave; <code class="code" id="-8fykt9_105">list()</code>, le cache sera vide, les donn&eacute;es seront re-calcul&eacute;es, puis remises en cache.</p></section><section class="chapter"><h2 id="tp-int-gration-compl-te-du-cache-avec-invalidation" data-toc="tp-int-gration-compl-te-du-cache-avec-invalidation">TP : Int&eacute;gration compl&egrave;te du cache avec invalidation</h2><p id="-8fykt9_106"><span class="control" id="-8fykt9_109">&Eacute;nonc&eacute; :</span></p><ol class="list _decimal" id="-8fykt9_107" type="1"><li class="list__item" id="-8fykt9_110"><p id="-8fykt9_114"><span class="control" id="-8fykt9_115">&Eacute;tape 1 : Pr&eacute;paration.</span> Assurez-vous que votre projet est correctement configur&eacute; pour Redis (docker-compose, .env, cache.yaml) et que <code class="code" id="-8fykt9_116">predis/predis</code> est install&eacute;.</p></li><li class="list__item" id="-8fykt9_111"><p id="-8fykt9_117"><span class="control" id="-8fykt9_119">&Eacute;tape 2 : Mettre en cache la liste des cat&eacute;gories.</span></p><ul class="list _bullet" id="-8fykt9_118"><li class="list__item" id="-8fykt9_120"><p id="-8fykt9_123">Cr&eacute;ez un <code class="code" id="-8fykt9_124">Api/CategoryController</code> avec une m&eacute;thode <code class="code" id="-8fykt9_125">list()</code>.</p></li><li class="list__item" id="-8fykt9_121"><p id="-8fykt9_126">Ce endpoint <code class="code" id="-8fykt9_127">GET /api/categories</code> doit r&eacute;cup&eacute;rer toutes les cat&eacute;gories depuis la base de donn&eacute;es.</p></li><li class="list__item" id="-8fykt9_122"><p id="-8fykt9_128">Mettez en cache le r&eacute;sultat de cette requ&ecirc;te avec la cl&eacute; <code class="code" id="-8fykt9_129">categories_list</code> et une dur&eacute;e de vie d'une heure.</p></li></ul></li><li class="list__item" id="-8fykt9_112"><p id="-8fykt9_130"><span class="control" id="-8fykt9_132">&Eacute;tape 3 : Ajouter des tags au cache.</span></p><ul class="list _bullet" id="-8fykt9_131"><li class="list__item" id="-8fykt9_133"><p id="-8fykt9_136">Modifiez le cache de <code class="code" id="-8fykt9_137">ArticleController::list()</code> et <code class="code" id="-8fykt9_138">CategoryController::list()</code> pour utiliser un <code class="code" id="-8fykt9_139">TagAwareCacheInterface</code>.</p></li><li class="list__item" id="-8fykt9_134"><p id="-8fykt9_140">Ajoutez le tag <code class="code" id="-8fykt9_141">articles_cache</code> &agrave; la liste des articles.</p></li><li class="list__item" id="-8fykt9_135"><p id="-8fykt9_142">Ajoutez le tag <code class="code" id="-8fykt9_143">categories_cache</code> &agrave; la liste des cat&eacute;gories.</p></li></ul></li><li class="list__item" id="-8fykt9_113"><p id="-8fykt9_144"><span class="control" id="-8fykt9_146">&Eacute;tape 4 : Impl&eacute;menter l'invalidation.</span></p><ul class="list _bullet" id="-8fykt9_145"><li class="list__item" id="-8fykt9_147"><p id="-8fykt9_152">Dans <code class="code" id="-8fykt9_153">ArticleController</code>, cr&eacute;ez (ou adaptez) une m&eacute;thode <code class="code" id="-8fykt9_154">create()</code> qui r&eacute;pond &agrave; <code class="code" id="-8fykt9_155">POST /api/articles</code>.</p></li><li class="list__item" id="-8fykt9_148"><p id="-8fykt9_156">Pour l'instant, cette m&eacute;thode n'a pas besoin de cr&eacute;er un article en base. Son seul but sera d'invalider le cache.</p></li><li class="list__item" id="-8fykt9_149"><p id="-8fykt9_157">Dans cette m&eacute;thode, injectez <code class="code" id="-8fykt9_158">TagAwareCacheInterface</code> et appelez <code class="code" id="-8fykt9_159">invalidateTags(['articles_cache'])</code>.</p></li><li class="list__item" id="-8fykt9_150"><p id="-8fykt9_160">Retournez une r&eacute;ponse JSON de succ&egrave;s.</p></li><li class="list__item" id="-8fykt9_151"><p id="-8fykt9_161"><span class="control" id="-8fykt9_162">Testez</span>: Appelez <code class="code" id="-8fykt9_163">/api/articles</code> une premi&egrave;re fois, puis une deuxi&egrave;me (devrait &ecirc;tre rapide). Appelez <code class="code" id="-8fykt9_164">POST /api/articles</code> avec Postman/Insomnia. Rappelez <code class="code" id="-8fykt9_165">/api/articles</code> (devrait &ecirc;tre lent &agrave; nouveau).</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-tp-int-gration-compl-te-du-cache-avec-invalidation" data-toc="correction-tp-int-gration-compl-te-du-cache-avec-invalidation">Correction TP : Int&eacute;gration compl&egrave;te du cache avec invalidation</h3></div><div class="collapse__content"><section class="chapter"><h4 id="tape-2-mettre-en-cache-la-liste-des-cat-gories" data-toc="tape-2-mettre-en-cache-la-liste-des-cat-gories">&Eacute;tape 2 : Mettre en cache la liste des cat&eacute;gories</h4><ol class="list _decimal" id="-8fykt9_169" type="1"><li class="list__item" id="-8fykt9_171"><p id="-8fykt9_173">Cr&eacute;er le contr&ocirc;leur : <code class="code" id="-8fykt9_174">symfony console make:controller Api/CategoryController</code></p></li><li class="list__item" id="-8fykt9_172"><p id="-8fykt9_175">Adapter le code :</p></li></ol><div class="code-block" data-lang="php">
+// src/Controller/Api/CategoryController.php
+namespace App\Controller\Api;
+
+use App\Repository\CategoryRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+
+#[Route('/api/categories')]
+class CategoryController extends AbstractController
+{
+    #[Route('', name: 'api_categories_list', methods: ['GET'])]
+    public function list(CategoryRepository $categoryRepository, CacheInterface $cache): JsonResponse
+    {
+        $categoriesData = $cache-&gt;get('categories_list', function (ItemInterface $item) use ($categoryRepository) {
+            $item-&gt;expiresAfter(3600);
+
+            $categories = $categoryRepository-&gt;findAll();
+            $data = [];
+            foreach ($categories as $category) {
+                $data[] = ['id' =&gt; $category-&gt;getId(), 'name' =&gt; $category-&gt;getName()];
+            }
+            return $data;
+        });
+
+        return $this-&gt;json($categoriesData);
+    }
+}
+</div></section><section class="chapter"><h4 id="tape-3-ajouter-des-tags" data-toc="tape-3-ajouter-des-tags">&Eacute;tape 3 : Ajouter des tags</h4><p id="-8fykt9_176">Il faut modifier les deux contr&ocirc;leurs pour injecter <code class="code" id="-8fykt9_179">TagAwareCacheInterface</code> au lieu de <code class="code" id="-8fykt9_180">CacheInterface</code> et ajouter le tag.</p><div class="code-block" data-lang="php">
+// Dans CategoryController::list()
+public function list(CategoryRepository $categoryRepository, TagAwareCacheInterface $cache): JsonResponse
+{
+    $categoriesData = $cache-&gt;get('categories_list', function (ItemInterface $item) use ($categoryRepository) {
+        $item-&gt;expiresAfter(3600);
+        $item-&gt;tag('categories_cache'); // Ajout du tag
+        // ...
+    });
+    // ...
+}
+</div><div class="code-block" data-lang="php">
+// Dans ArticleController::list()
+public function list(ArticleRepository $articleRepository, TagAwareCacheInterface $cache): JsonResponse
+{
+    $articlesData = $cache-&gt;get('articles_list', function (ItemInterface $item) use ($articleRepository) {
+        $item-&gt;expiresAfter(3600);
+        $item-&gt;tag('articles_cache'); // Ajout du tag
+        // ...
+    });
+    // ...
+}
+</div></section><section class="chapter"><h4 id="tape-4-impl-menter-l-invalidation" data-toc="tape-4-impl-menter-l-invalidation">&Eacute;tape 4 : Impl&eacute;menter l'invalidation</h4><div class="code-block" data-lang="php">
+// Dans src/Controller/Api/ArticleController.php
+
+// ...
+use Symfony\Contracts\Cache\TagAwareCacheInterface;
+
+class ArticleController extends AbstractController
+{
+    // ... autres méthodes (list, show)
+
+    #[Route('/articles', name: 'api_article_create_and_invalidate', methods: ['POST'])]
+    public function create(TagAwareCacheInterface $cache): JsonResponse
+    {
+        // Ici, il y aurait la logique de création de l'article avec Doctrine
+        // ...
+
+        // On invalide le cache de la liste des articles
+        $cache-&gt;invalidateTags(['articles_cache']);
+
+        return $this-&gt;json(
+            ['status' =&gt; 'Article created', 'cache_invalidated' =&gt; true],
+            Response::HTTP_CREATED
+        );
+    }
+}
+</div><p id="-8fykt9_182">Ce TP d&eacute;montre le cycle de vie complet du cache : le mettre en place, l'&eacute;tiqueter pour le g&eacute;rer en groupe, et le d&eacute;truire quand les donn&eacute;es sous-jacentes changent.</p></section></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><div class="tabs" id="-8fykt9_183" data-anchors="[-8fykt9_184,-8fykt9_185]"><div class="tabs__content" data-gtm="tab" id="-8fykt9_184" data-title="Questions"><p id="-8fykt9_186"><span class="control" id="-8fykt9_190">Questions &agrave; choix multiple (une seule r&eacute;ponse correcte)</span></p><ol class="list _decimal" id="-8fykt9_187" type="1"><li class="list__item" id="-8fykt9_191"><p id="-8fykt9_194">Quelle est la caract&eacute;ristique principale de Redis qui le rend si rapide pour le cache ? a) Il utilise le langage SQL, qui est tr&egrave;s optimis&eacute;. b) Il stocke les donn&eacute;es en m&eacute;moire vive (RAM) plut&ocirc;t que sur un disque dur. c) Il compresse automatiquement toutes les donn&eacute;es. d) Il est &eacute;crit en PHP, ce qui s'int&egrave;gre bien avec Symfony.</p></li><li class="list__item" id="-8fykt9_192"><p id="-8fykt9_195">Dans Symfony, quelle est la meilleure fa&ccedil;on de g&eacute;rer une logique qui ne doit s'ex&eacute;cuter que si une donn&eacute;e n'est pas en cache ? a) <code class="code" id="-8fykt9_196">if (!$cache-&gt;has('key')) { ... $cache-&gt;set('key', $value); }</code> b) <code class="code" id="-8fykt9_197">try { $cache-&gt;get('key'); } catch (Exception $e) { ... }</code> c) En utilisant la m&eacute;thode <code class="code" id="-8fykt9_198">$cache-&gt;get('key', function(ItemInterface $item) { ... })</code>. d) En utilisant la m&eacute;thode <code class="code" id="-8fykt9_199">$cache-&gt;compute('key')</code>.</p></li><li class="list__item" id="-8fykt9_193"><p id="-8fykt9_200">Qu'est-ce que &quot;l'invalidation de cache&quot; ? a) Le processus de mise en cache d'une donn&eacute;e pour la premi&egrave;re fois. b) La suppression manuelle ou automatique d'un &eacute;l&eacute;ment du cache car il est devenu obsol&egrave;te. c) L'expiration automatique d'un &eacute;l&eacute;ment de cache apr&egrave;s un certain temps. d) La v&eacute;rification qu'une cl&eacute; de cache est bien format&eacute;e.</p></li></ol><p id="-8fykt9_188"><span class="control" id="-8fykt9_201">Questions ouvertes</span></p><ol class="list _decimal" id="-8fykt9_189" type="1" start="4"><li class="list__item" id="-8fykt9_202"><p id="-8fykt9_204">Expliquez avec l'analogie du restaurant pourquoi on utiliserait &agrave; la fois PostgreSQL et Redis, et non pas seulement l'un des deux.</p></li><li class="list__item" id="-8fykt9_203"><p id="-8fykt9_205">&Agrave; quoi servent les &quot;tags&quot; dans le syst&egrave;me de cache de Symfony ? Donnez un exemple concret.</p></li></ol></div><div class="tabs__content" data-gtm="tab" id="-8fykt9_185" data-title="R&eacute;ponses"><ol class="list _decimal" id="-8fykt9_206" type="1"><li class="list__item" id="-8fykt9_207"><p id="-8fykt9_212"><span class="control" id="-8fykt9_213">b) Il stocke les donn&eacute;es en m&eacute;moire vive (RAM) plut&ocirc;t que sur un disque dur.</span> C'est ce qui lui conf&egrave;re sa vitesse exceptionnelle.</p></li><li class="list__item" id="-8fykt9_208"><p id="-8fykt9_214"><span class="control" id="-8fykt9_215">c) En utilisant la m&eacute;thode <code class="code" id="-8fykt9_216">$cache-&gt;get('key', function(ItemInterface $item) { ... })</code>.</span> C'est le &quot;cache-aside pattern&quot;, qui g&egrave;re de mani&egrave;re atomique la v&eacute;rification, le calcul et la sauvegarde.</p></li><li class="list__item" id="-8fykt9_209"><p id="-8fykt9_217"><span class="control" id="-8fykt9_218">b) La suppression manuelle ou automatique d'un &eacute;l&eacute;ment du cache car il est devenu obsol&egrave;te.</span> L'expiration est une forme d'invalidation, mais l'invalidation est un concept plus large qui inclut la suppression active.</p></li><li class="list__item" id="-8fykt9_210"><p id="-8fykt9_219">PostgreSQL est le grand <span class="control" id="-8fykt9_220">garde-manger</span>: il stocke toutes les donn&eacute;es de mani&egrave;re fiable, permanente et structur&eacute;e. Redis est la <span class="control" id="-8fykt9_221">station de mise en place</span> du chef : il stocke une petite quantit&eacute; de donn&eacute;es fr&eacute;quemment utilis&eacute;es pour un acc&egrave;s quasi instantan&eacute;. On a besoin des deux : la fiabilit&eacute; et la compl&eacute;tude du premier, et la vitesse fulgurante du second pour les t&acirc;ches r&eacute;p&eacute;titives.</p></li><li class="list__item" id="-8fykt9_211"><p id="-8fykt9_222">Les tags servent &agrave; <span class="control" id="-8fykt9_223">regrouper des &eacute;l&eacute;ments de cache</span>. Par exemple, on peut mettre le tag <code class="code" id="-8fykt9_224">user_profile_7</code> sur toutes les donn&eacute;es en cache li&eacute;es &agrave; l'utilisateur 7 (son nom, ses commandes, ses pr&eacute;f&eacute;rences). Si cet utilisateur modifie son nom, au lieu de devoir deviner toutes les cl&eacute;s de cache &agrave; supprimer, on peut simplement dire au cache : &quot;Invalide tout ce qui porte le tag <code class="code" id="-8fykt9_225">user_profile_7</code> &quot;.</p></li></ol></div></div></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="-8fykt9_226">Vous venez d'ajouter un turbocompresseur &agrave; votre application ! En int&eacute;grant Redis, vous avez fait un pas de g&eacute;ant en termes de performance et de scalabilit&eacute;. Vous comprenez maintenant que la vitesse d'une application ne d&eacute;pend pas seulement de la base de donn&eacute;es, mais aussi d'une strat&eacute;gie de cache intelligente. Vous savez comment mettre en place un cache, comment l'utiliser simplement avec le composant de Symfony, et surtout, vous avez abord&eacute; le point le plus crucial : comment l'invalider pour garantir la fra&icirc;cheur de vos donn&eacute;es.</p><p id="-8fykt9_227">Notre restaurant est maintenant rapide, efficace et bien organis&eacute;. Mais comment &ecirc;tre s&ucirc;r que nos recettes sont toujours parfaites ? Comment s'assurer qu'une modification dans la cuisine ne va pas accidentellement mettre du sel dans un dessert ? Dans le prochain module, nous allons nous &eacute;quiper d'une panoplie d'outils de d&eacute;gustation et de contr&ocirc;le qualit&eacute; : les tests automatis&eacute;s avec PHPUnit.</p></section><section class="chapter"><h2 id="projets-pour-s-entra-ner" data-toc="projets-pour-s-entra-ner">Projets pour s'entra&icirc;ner</h2><ul class="list _bullet" id="-8fykt9_228"><li class="list__item" id="-8fykt9_229"><p id="-8fykt9_232"><span class="control" id="-8fykt9_234">Niveau D&eacute;butant : Cache de la m&eacute;t&eacute;o</span></p><ul class="list _bullet" id="-8fykt9_233"><li class="list__item" id="-8fykt9_235"><p id="-8fykt9_237"><span class="control" id="-8fykt9_238">Objectif</span>: Mettre en cache la r&eacute;ponse d'une API externe.</p></li><li class="list__item" id="-8fykt9_236"><p id="-8fykt9_239"><span class="control" id="-8fykt9_240">Piste technique</span>: Cr&eacute;ez un service qui appelle une API m&eacute;t&eacute;o gratuite (ex: OpenWeatherMap). Dans un contr&ocirc;leur, appelez ce service et mettez en cache la r&eacute;ponse pour 15 minutes. C'est un cas d'usage tr&egrave;s courant pour ne pas surcharger les services externes.</p></li></ul></li><li class="list__item" id="-8fykt9_230"><p id="-8fykt9_241"><span class="control" id="-8fykt9_243">Niveau Interm&eacute;diaire : Cache des statistiques</span></p><ul class="list _bullet" id="-8fykt9_242"><li class="list__item" id="-8fykt9_244"><p id="-8fykt9_246"><span class="control" id="-8fykt9_247">Objectif</span>: Mettre en cache un calcul potentiellement lourd.</p></li><li class="list__item" id="-8fykt9_245"><p id="-8fykt9_248"><span class="control" id="-8fykt9_249">Piste technique</span>: Cr&eacute;ez un endpoint <code class="code" id="-8fykt9_250">GET /api/stats</code>. Dans la m&eacute;thode, faites des calculs (fictifs ou r&eacute;els) : nombre total d'articles, nombre de cat&eacute;gories, article le plus r&eacute;cent... Mettez le r&eacute;sultat de ces calculs en cache avec un tag <code class="code" id="-8fykt9_251">stats_cache</code>. Cr&eacute;ez d'autres endpoints qui invalident ce tag (ex: &agrave; la cr&eacute;ation d'un article).</p></li></ul></li><li class="list__item" id="-8fykt9_231"><p id="-8fykt9_252"><span class="control" id="-8fykt9_254">Niveau Avanc&eacute; : Cache fragment&eacute; avec ESI</span></p><ul class="list _bullet" id="-8fykt9_253"><li class="list__item" id="-8fykt9_255"><p id="-8fykt9_257"><span class="control" id="-8fykt9_258">Objectif</span>: D&eacute;couvrir une autre strat&eacute;gie de cache plus orient&eacute;e front-end.</p></li><li class="list__item" id="-8fykt9_256"><p id="-8fykt9_259"><span class="control" id="-8fykt9_260">Piste technique</span>: (Cette approche est plus utile avec Twig, mais le concept est int&eacute;ressant). Renseignez-vous sur le concept de cache HTTP avec les <code class="code" id="-8fykt9_261">Edge Side Includes</code> (ESI) dans Symfony. Essayez de cr&eacute;er une page (avec Twig cette fois) o&ugrave; une partie (ex: le corps de l'article) est mise en cache pour une longue dur&eacute;e, mais une autre partie (ex: un bloc &quot;articles similaires&quot;) a une dur&eacute;e de vie plus courte. Cela vous introduira au cache HTTP Gateway.</p></li></ul></li></ul></section><div class="last-modified">09 septembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04.html" class="navigation-links__prev">Module 4 : Doctrine : ORM et PostgreSQL</a><a href="module-06.html" class="navigation-links__next">Module 6 : Tests avec PhpUnit, Mock</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

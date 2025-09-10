@@ -1,0 +1,215 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-09-10T12:55:01.397587"><title>Module 6 : Tests avec PhpUnit, Mock | CDA stack PHP</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-la-d-gustation-du-chef","level":0,"title":"Introduction : La dégustation du chef","anchor":"#introduction-la-d-gustation-du-chef"},{"id":"l-essentiel-votre-premier-test-unitaire","level":0,"title":"L\u0027essentiel : Votre premier test unitaire","anchor":"#l-essentiel-votre-premier-test-unitaire"},{"id":"pour-aller-plus-loin-simuler-les-d-pendances-avec-les-mocks","level":0,"title":"Pour aller plus loin : Simuler les dépendances avec les Mocks","anchor":"#pour-aller-plus-loin-simuler-les-d-pendances-avec-les-mocks"},{"id":"tp-tester-un-service-de-publication-d-articles","level":0,"title":"TP : Tester un service de publication d\u0027articles","anchor":"#tp-tester-un-service-de-publication-d-articles"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"projets-pour-s-entra-ner","level":0,"title":"Projets pour s\u0027entraîner","anchor":"#projets-pour-s-entra-ner"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 6 : Tests avec PhpUnit, Mock | CDA stack PHP"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA stack PHP Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-06.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 6 : Tests avec PhpUnit, Mock | CDA stack PHP"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-06.html#webpage",
+    "url": "writerside-documentation/module-06.html",
+    "name": "Module 6 : Tests avec PhpUnit, Mock | CDA stack PHP",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA stack PHP Help"
+}</script><!-- End Schema.org --></head><body data-id="module-06" data-main-title="Module 6 : Tests avec PhpUnit, Mock" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA stack PHP  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-06" id="module-06.md">Module 6 : Tests avec PhpUnit, Mock</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="-8fxxtq_11">&Agrave; la fin de ce module, vous serez capable de :</p><ul class="list _bullet" id="-8fxxtq_12"><li class="list__item" id="-8fxxtq_13"><p id="-8fxxtq_18"><span class="control" id="-8fxxtq_19">Expliquer</span> l'importance des tests automatis&eacute;s dans un projet de d&eacute;veloppement.</p></li><li class="list__item" id="-8fxxtq_14"><p id="-8fxxtq_20"><span class="control" id="-8fxxtq_21">Installer et configurer</span> PHPUnit dans un projet Symfony.</p></li><li class="list__item" id="-8fxxtq_15"><p id="-8fxxtq_22"><span class="control" id="-8fxxtq_23">R&eacute;diger</span> des tests unitaires pour valider le comportement de vos classes de service.</p></li><li class="list__item" id="-8fxxtq_16"><p id="-8fxxtq_24"><span class="control" id="-8fxxtq_25">Utiliser</span> les assertions de PHPUnit pour v&eacute;rifier les r&eacute;sultats de votre code.</p></li><li class="list__item" id="-8fxxtq_17"><p id="-8fxxtq_26"><span class="control" id="-8fxxtq_27">Simuler</span> des d&eacute;pendances externes (comme les repositories) en utilisant des &quot;Mocks&quot; pour isoler le code que vous testez.</p></li></ul></section><section class="chapter"><h2 id="introduction-la-d-gustation-du-chef" data-toc="introduction-la-d-gustation-du-chef">Introduction : La d&eacute;gustation du chef</h2><p id="-8fxxtq_28">Un grand chef ne go&ucirc;te pas son plat uniquement une fois qu'il est termin&eacute; et servi au client. Ce serait trop tard ! Il go&ucirc;te chaque composant s&eacute;par&eacute;ment au fur et &agrave; mesure de la pr&eacute;paration. Il go&ucirc;te la sauce pour v&eacute;rifier l'assaisonnement. Il go&ucirc;te la cuisson des l&eacute;gumes. Il v&eacute;rifie la tendret&eacute; de la viande. C'est cette s&eacute;rie de micro-v&eacute;rifications qui garantit la qualit&eacute; du plat final.</p><p id="-8fxxtq_29">&Eacute;crire des <span class="control" id="-8fxxtq_33">tests unitaires</span>, c'est adopter la discipline du grand chef. Au lieu de tester toute l'application d'un coup en cliquant partout (ce qui est long et fastidieux), nous allons &eacute;crire du code qui teste automatiquement chaque &quot; ingr&eacute;dient&quot; de notre application (une classe, une m&eacute;thode) de mani&egrave;re isol&eacute;e.</p><p id="-8fxxtq_30">Pourquoi faire &ccedil;a ?</p><ul class="list _bullet" id="-8fxxtq_31"><li class="list__item" id="-8fxxtq_34"><p id="-8fxxtq_37"><span class="control" id="-8fxxtq_38">Pour la confiance</span>: Vous saurez imm&eacute;diatement si un changement casse quelque chose. Fini la peur de la r&eacute;gression !</p></li><li class="list__item" id="-8fxxtq_35"><p id="-8fxxtq_39"><span class="control" id="-8fxxtq_40">Pour la qualit&eacute;</span>: Cela vous force &agrave; &eacute;crire du code plus simple et mieux structur&eacute;.</p></li><li class="list__item" id="-8fxxtq_36"><p id="-8fxxtq_41"><span class="control" id="-8fxxtq_42">Pour la documentation</span>: Les tests d&eacute;crivent comment votre code est cens&eacute; fonctionner.</p></li></ul><p id="-8fxxtq_32">Dans ce module, nous allons apprendre &agrave; &quot;go&ucirc;ter&quot; notre code de mani&egrave;re automatique avec PHPUnit, le standard de test en PHP.</p></section><section class="chapter"><h2 id="l-essentiel-votre-premier-test-unitaire" data-toc="l-essentiel-votre-premier-test-unitaire">L'essentiel : Votre premier test unitaire</h2><section class="chapter"><h3 id="1-installation-et-pr-paration" data-toc="1-installation-et-pr-paration">1. Installation et pr&eacute;paration</h3><p id="-8fxxtq_48">Bonne nouvelle ! Le squelette de projet Symfony est d&eacute;j&agrave; pr&eacute;-configur&eacute; pour utiliser PHPUnit. Il vous suffit d'installer les d&eacute;pendances de d&eacute;veloppement :</p><div class="code-block" data-lang="bash">
+composer require --dev phpunit
+</div><p id="-8fxxtq_50">Symfony a d&eacute;j&agrave; cr&eacute;&eacute; un dossier <code class="code" id="-8fxxtq_51">tests/</code> pour vous. C'est ici que tous nos fichiers de test vivront, en miroir de la structure de <code class="code" id="-8fxxtq_52">src/</code>. Par exemple, le test pour <code class="code" id="-8fxxtq_53">src/Service/MyService.php</code> se trouvera dans <code class="code" id="-8fxxtq_54">tests/Service/MyServiceTest.php</code>.</p></section><section class="chapter"><h3 id="2-notre-premi-re-classe-tester-un-simple-service" data-toc="2-notre-premi-re-classe-tester-un-simple-service">2. Notre premi&egrave;re classe &agrave; tester : un simple service</h3><p id="-8fxxtq_55">Pour commencer, nous avons besoin de quelque chose &agrave; tester. Cr&eacute;ons un service tr&egrave;s simple, un &quot;Slugger&quot;, qui transforme une cha&icirc;ne de caract&egrave;res en &quot;slug&quot; (un format valide pour les URLs).</p><ol class="list _decimal" id="-8fxxtq_56" type="1"><li class="list__item" id="-8fxxtq_57"><p id="-8fxxtq_59">Cr&eacute;ez le service avec la console :</p><div class="code-block" data-lang="bash">
+symfony console make:service Util/Slugger
+</div></li><li class="list__item" id="-8fxxtq_58"><p id="-8fxxtq_61">&Eacute;crivez la logique dans <code class="code" id="-8fxxtq_64">src/Util/Slugger.php</code>:</p><div class="code-block" data-lang="php">
+// src/Util/Slugger.php
+namespace App\Util;
+
+class Slugger
+{
+    public function slugify(string $input): string
+    {
+        // Remplace les caractères non alphanumériques par un tiret
+        $slug = preg_replace('/[^a-zA-Z0-9]+/', '-', $input);
+
+        // Met tout en minuscule
+        $slug = strtolower($slug);
+
+        // Retire les tirets en début et fin de chaîne
+        $slug = trim($slug, '-');
+
+        return $slug;
+    }
+}
+</div><p id="-8fxxtq_63">Cette classe est parfaite pour un premier test : elle n'a aucune d&eacute;pendance et son fonctionnement est pr&eacute;visible.</p></li></ol></section><section class="chapter"><h3 id="3-crire-le-test-avec-phpunit" data-toc="3-crire-le-test-avec-phpunit">3. &Eacute;crire le test avec PHPUnit</h3><p id="-8fxxtq_65">G&eacute;n&eacute;rons maintenant le fichier de test pour notre <code class="code" id="-8fxxtq_69">Slugger</code>.</p><ol class="list _decimal" id="-8fxxtq_66" type="1"><li class="list__item" id="-8fxxtq_70"><p id="-8fxxtq_72">Utilisez la console :</p><div class="code-block" data-lang="bash">
+symfony console make:test
+</div><p id="-8fxxtq_74">Symfony vous demandera pour quelle classe vous voulez cr&eacute;er un test. Tapez <code class="code" id="-8fxxtq_75">Slugger</code> et validez. Il cr&eacute;era <code class="code" id="-8fxxtq_76">tests/Util/SluggerTest.php</code>.</p></li><li class="list__item" id="-8fxxtq_71"><p id="-8fxxtq_77">Ouvrons ce fichier et &eacute;crivons notre premier cas de test.</p><div class="code-block" data-lang="php">
+// tests/Util/SluggerTest.php
+namespace App\Tests\Util;
+
+use App\Util\Slugger;
+use PHPUnit\Framework\TestCase;
+
+class SluggerTest extends TestCase
+{
+    // Une méthode de test doit commencer par le mot &quot;test&quot;
+    public function testSlugify(): void
+    {
+        // ETAPE 1: Initialisation (Arrange)
+        $slugger = new Slugger();
+
+        // ETAPE 2: Action (Act)
+        $result = $slugger-&gt;slugify('Ceci Est un Titre d\'Article !');
+
+        // ETAPE 3: Assertion (Assert)
+        $this-&gt;assertEquals('ceci-est-un-titre-d-article', $result);
+    }
+}
+</div></li></ol><p id="-8fxxtq_67">Ce test suit le mod&egrave;le classique <span class="control" id="-8fxxtq_79">Arrange-Act-Assert</span>:</p><ol class="list _decimal" id="-8fxxtq_68" type="1"><li class="list__item" id="-8fxxtq_80"><p id="-8fxxtq_83"><span class="control" id="-8fxxtq_84">Arrange</span>: On pr&eacute;pare l'environnement, on instancie notre classe.</p></li><li class="list__item" id="-8fxxtq_81"><p id="-8fxxtq_85"><span class="control" id="-8fxxtq_86">Act</span>: On ex&eacute;cute la m&eacute;thode que l'on veut tester.</p></li><li class="list__item" id="-8fxxtq_82"><p id="-8fxxtq_87"><span class="control" id="-8fxxtq_88">Assert</span>: C'est le moment de la &quot;d&eacute;gustation&quot;. On v&eacute;rifie que le r&eacute;sultat obtenu est bien celui qu'on attendait. <code class="code" id="-8fxxtq_89">assertEquals</code> est une <span class="control" id="-8fxxtq_90">assertion</span> qui v&eacute;rifie que deux valeurs sont &eacute;gales.</p></li></ol></section><section class="chapter"><h3 id="4-lancer-les-tests" data-toc="4-lancer-les-tests">4. Lancer les tests</h3><p id="-8fxxtq_91">Pour ex&eacute;cuter tous les tests de votre application, la commande est tr&egrave;s simple :</p><div class="code-block" data-lang="bash">
+# Depuis la racine du projet
+./bin/phpunit
+</div><p id="-8fxxtq_93">Vous devriez voir un message vert indiquant que les tests sont pass&eacute;s avec succ&egrave;s !</p><div class="code-block" data-lang="none">
+PHPUnit 9.5.10 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.045, Memory: 6.00 MB
+
+OK (1 test, 1 assertion)
+</div><p id="-8fxxtq_95">Ce petit point vert est votre meilleur ami. Il vous dit : &quot;Le Slugger fonctionne comme pr&eacute;vu, tu peux continuer &agrave; coder en toute confiance.&quot;</p></section><section class="chapter"><h3 id="exercice-1-ajouter-un-cas-de-test" data-toc="exercice-1-ajouter-un-cas-de-test">Exercice 1 : Ajouter un cas de test</h3><p id="-8fxxtq_96"><span class="control" id="-8fxxtq_98">&Eacute;nonc&eacute;</span>: Dans <code class="code" id="-8fxxtq_99">SluggerTest.php</code>, ajoutez une nouvelle m&eacute;thode de test nomm&eacute;e <code class="code" id="-8fxxtq_100">testSlugifyWithExtraDashes</code> qui v&eacute;rifie que la cha&icirc;ne <code class="code" id="-8fxxtq_101">&quot;---Un Titre Bizarre---&quot;</code> est correctement transform&eacute;e en <code class="code" id="-8fxxtq_102">&quot;un-titre-bizarre&quot;</code>.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="php">
+// tests/Util/SluggerTest.php
+// ...
+
+class SluggerTest extends TestCase
+{
+    public function testSlugify(): void
+    {
+        // ... test précédent
+    }
+
+    public function testSlugifyWithExtraDashes(): void
+    {
+        // Arrange
+        $slugger = new Slugger();
+
+        // Act
+        $result = $slugger-&gt;slugify('---Un Titre Bizarre---');
+
+        // Assert
+        $this-&gt;assertEquals('un-titre-bizarre', $result);
+    }
+}
+</div><p id="-8fxxtq_104">En relan&ccedil;ant <code class="code" id="-8fxxtq_105">./bin/phpunit</code>, vous devriez maintenant voir deux points verts et le message <code class="code" id="-8fxxtq_106">OK (2 tests, 2 assertions)</code>.</p></div></div></section></section></section><section class="chapter"><h2 id="pour-aller-plus-loin-simuler-les-d-pendances-avec-les-mocks" data-toc="pour-aller-plus-loin-simuler-les-d-pendances-avec-les-mocks">Pour aller plus loin : Simuler les d&eacute;pendances avec les Mocks</h2><p id="-8fxxtq_107">Notre <code class="code" id="-8fxxtq_115">Slugger</code> &eacute;tait facile &agrave; tester car il &eacute;tait isol&eacute;. Mais la plupart de nos classes ont des <span class="control" id="-8fxxtq_116">d&eacute;pendances</span>. Par exemple, un service qui calcule des statistiques sur les articles d&eacute;pendra de <code class="code" id="-8fxxtq_117">ArticleRepository</code>.</p><p id="-8fxxtq_108"><span class="control" id="-8fxxtq_118">Le probl&egrave;me</span>: Si on teste notre service, on ne veut PAS que le test fasse de vrais appels &agrave; la base de donn&eacute;es via le repository. Pourquoi ?</p><ul class="list _bullet" id="-8fxxtq_109"><li class="list__item" id="-8fxxtq_119"><p id="-8fxxtq_122"><span class="control" id="-8fxxtq_123">Lenteur</span>: Un appel &agrave; la base de donn&eacute;es est des milliers de fois plus lent qu'un appel en m&eacute;moire.</p></li><li class="list__item" id="-8fxxtq_120"><p id="-8fxxtq_124"><span class="control" id="-8fxxtq_125">Fragilit&eacute;</span>: Le test pourrait &eacute;chouer si la base de donn&eacute;es n'est pas disponible ou si les donn&eacute;es changent.</p></li><li class="list__item" id="-8fxxtq_121"><p id="-8fxxtq_126"><span class="control" id="-8fxxtq_127">Isolation</span>: On veut tester NOTRE service, pas le fonctionnement de Doctrine ou du Repository.</p></li></ul><p id="-8fxxtq_110"><span class="control" id="-8fxxtq_128">La solution : les Mocks (ou &quot;doubles de test&quot;)</span></p><ul class="list _bullet" id="-8fxxtq_111"><li class="list__item" id="-8fxxtq_129"><p id="-8fxxtq_130"><span class="control" id="-8fxxtq_131">Analogie : Le cascadeur de cin&eacute;ma</span> Pour une sc&egrave;ne de film dangereuse, on ne va pas demander &agrave; l'acteur principal de sauter d'un immeuble. On engage un * <span class="emphasis" id="-8fxxtq_132">cascadeur</span>* (un &quot;double&quot;) qui ressemble &agrave; l'acteur et qui va ex&eacute;cuter l'action demand&eacute;e (le saut) de mani&egrave;re contr&ocirc;l&eacute;e.</p></li></ul><p id="-8fxxtq_112">Un <span class="control" id="-8fxxtq_133">mock</span> est un cascadeur pour nos d&eacute;pendances. C'est un faux objet qui se fait passer pour le vrai (<code class="code" id="-8fxxtq_134">ArticleRepository</code>), mais dont on contr&ocirc;le enti&egrave;rement le comportement.</p><p id="-8fxxtq_113"><span class="control" id="-8fxxtq_135">Exemple : Testons un service de statistiques</span></p><ol class="list _decimal" id="-8fxxtq_114" type="1"><li class="list__item" id="-8fxxtq_136"><p id="-8fxxtq_138"><span class="control" id="-8fxxtq_140">Le service &agrave; tester</span> (<code class="code" id="-8fxxtq_141">src/Service/ArticleStatsService.php</code>)</p><div class="code-block" data-lang="php">
+// src/Service/ArticleStatsService.php
+namespace App\Service;
+
+use App\Repository\ArticleRepository;
+
+class ArticleStatsService
+{
+    private ArticleRepository $articleRepository;
+
+    public function __construct(ArticleRepository $articleRepository)
+    {
+        $this-&gt;articleRepository = $articleRepository;
+    }
+
+    public function getTotalArticleCount(): int
+    {
+        // Cette méthode dépend du repository
+        return $this-&gt;articleRepository-&gt;count([]);
+    }
+}
+</div></li><li class="list__item" id="-8fxxtq_137"><p id="-8fxxtq_142"><span class="control" id="-8fxxtq_145">Le test avec un Mock</span> (<code class="code" id="-8fxxtq_146">tests/Service/ArticleStatsServiceTest.php</code>)</p><div class="code-block" data-lang="php">
+// tests/Service/ArticleStatsServiceTest.php
+namespace App\Tests\Service;
+
+use App\Repository\ArticleRepository;
+use App\Service\ArticleStatsService;
+use PHPUnit\Framework\TestCase;
+
+class ArticleStatsServiceTest extends TestCase
+{
+    public function testGetTotalArticleCount(): void
+    {
+        // Arrange
+        // 1. On crée notre &quot;cascadeur&quot; pour ArticleRepository
+        $mockRepository = $this-&gt;createMock(ArticleRepository::class);
+
+        // 2. On lui donne son script : &quot;Quand on appellera ta méthode 'count',
+        // tu devras répondre la valeur 42, sans poser de questions.&quot;
+        $mockRepository-&gt;method('count')-&gt;willReturn(42);
+
+        // On instancie notre service avec le faux repository
+        $statsService = new ArticleStatsService($mockRepository);
+
+        // Act
+        $result = $statsService-&gt;getTotalArticleCount();
+
+        // Assert
+        $this-&gt;assertEquals(42, $result);
+    }
+}
+</div><p id="-8fxxtq_144">Ce test est rapide comme l'&eacute;clair, totalement ind&eacute;pendant de la base de donn&eacute;es, et il valide parfaitement que notre service appelle bien la m&eacute;thode <code class="code" id="-8fxxtq_147">count()</code> et retourne son r&eacute;sultat. Nous avons test&eacute; le service en isolation parfaite.</p></li></ol></section><section class="chapter"><h2 id="tp-tester-un-service-de-publication-d-articles" data-toc="tp-tester-un-service-de-publication-d-articles">TP : Tester un service de publication d'articles</h2><p id="-8fxxtq_148"><span class="control" id="-8fxxtq_152">&Eacute;nonc&eacute; :</span></p><p id="-8fxxtq_149">Nous allons cr&eacute;er et tester un service <code class="code" id="-8fxxtq_153">PublicationManager</code> qui &quot;publie&quot; un article. La publication consiste &agrave; mettre &agrave; jour une propri&eacute;t&eacute; de l'article et &agrave; sauvegarder le changement.</p><ol class="list _decimal" id="-8fxxtq_150" type="1"><li class="list__item" id="-8fxxtq_154"><p id="-8fxxtq_158"><span class="control" id="-8fxxtq_160">&Eacute;tape 1 : Pr&eacute;parer l'entit&eacute;.</span></p><ul class="list _bullet" id="-8fxxtq_159"><li class="list__item" id="-8fxxtq_161"><p id="-8fxxtq_163">Modifiez l'entit&eacute; <code class="code" id="-8fxxtq_164">Article</code> (<code class="code" id="-8fxxtq_165">make:entity Article</code>) pour ajouter une propri&eacute;t&eacute; <code class="code" id="-8fxxtq_166">publishedAt</code> de type <code class="code" id="-8fxxtq_167">datetime_immutable</code>, nullable (<code class="code" id="-8fxxtq_168">yes</code>).</p></li><li class="list__item" id="-8fxxtq_162"><p id="-8fxxtq_169">G&eacute;n&eacute;rez et ex&eacute;cutez la migration.</p></li></ul></li><li class="list__item" id="-8fxxtq_155"><p id="-8fxxtq_170"><span class="control" id="-8fxxtq_172">&Eacute;tape 2 : Cr&eacute;er le service.</span></p><ul class="list _bullet" id="-8fxxtq_171"><li class="list__item" id="-8fxxtq_173"><p id="-8fxxtq_175">Cr&eacute;ez un service <code class="code" id="-8fxxtq_176">App\Service\PublicationManager</code>. Ce service doit d&eacute;pendre de <code class="code" id="-8fxxtq_177">Doctrine\ORM\EntityManagerInterface</code>.</p></li><li class="list__item" id="-8fxxtq_174"><p id="-8fxxtq_178">Cr&eacute;ez une m&eacute;thode <code class="code" id="-8fxxtq_180">publish(Article $article): bool</code> dans ce service. Cette m&eacute;thode doit :</p><ul class="list _bullet" id="-8fxxtq_179"><li class="list__item" id="-8fxxtq_181"><p id="-8fxxtq_184">Mettre la date actuelle dans <code class="code" id="-8fxxtq_185">$article-&gt;setPublishedAt()</code>.</p></li><li class="list__item" id="-8fxxtq_182"><p id="-8fxxtq_186">Appeler <code class="code" id="-8fxxtq_187">$this-&gt;entityManager-&gt;flush()</code> pour sauvegarder.</p></li><li class="list__item" id="-8fxxtq_183"><p id="-8fxxtq_188">Retourner <code class="code" id="-8fxxtq_189">true</code>.</p></li></ul></li></ul></li><li class="list__item" id="-8fxxtq_156"><p id="-8fxxtq_190"><span class="control" id="-8fxxtq_192">&Eacute;tape 3 : Cr&eacute;er le test unitaire.</span></p><ul class="list _bullet" id="-8fxxtq_191"><li class="list__item" id="-8fxxtq_193"><p id="-8fxxtq_198">G&eacute;n&eacute;rez la classe de test pour <code class="code" id="-8fxxtq_199">PublicationManager</code>.</p></li><li class="list__item" id="-8fxxtq_194"><p id="-8fxxtq_200">Dans la m&eacute;thode de test, cr&eacute;ez un mock de <code class="code" id="-8fxxtq_201">EntityManagerInterface</code>.</p></li><li class="list__item" id="-8fxxtq_195"><p id="-8fxxtq_202">Cr&eacute;ez un objet <code class="code" id="-8fxxtq_203">Article</code> r&eacute;el (pas un mock).</p></li><li class="list__item" id="-8fxxtq_196"><p id="-8fxxtq_204">Configurez le mock de l'entity manager pour qu'il s'attende &agrave; &ecirc;tre appel&eacute; <span class="control" id="-8fxxtq_205">une seule fois</span> (<code class="code" id="-8fxxtq_206">expects($this-&gt;once())</code>) sur sa m&eacute;thode <code class="code" id="-8fxxtq_207">flush</code>.</p></li><li class="list__item" id="-8fxxtq_197"><p id="-8fxxtq_208">Appelez la m&eacute;thode <code class="code" id="-8fxxtq_209">publish()</code> de votre service.</p></li></ul></li><li class="list__item" id="-8fxxtq_157"><p id="-8fxxtq_210"><span class="control" id="-8fxxtq_212">&Eacute;tape 4 : Faire les assertions.</span></p><ul class="list _bullet" id="-8fxxtq_211"><li class="list__item" id="-8fxxtq_213"><p id="-8fxxtq_215">V&eacute;rifiez que la m&eacute;thode <code class="code" id="-8fxxtq_216">publish()</code> a bien retourn&eacute; <code class="code" id="-8fxxtq_217">true</code>.</p></li><li class="list__item" id="-8fxxtq_214"><p id="-8fxxtq_218">V&eacute;rifiez que la propri&eacute;t&eacute; <code class="code" id="-8fxxtq_219">publishedAt</code> de votre objet <code class="code" id="-8fxxtq_220">$article</code> n'est plus <code class="code" id="-8fxxtq_221">null</code>.</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-tp-tester-un-service-de-publication-d-articles" data-toc="correction-tp-tester-un-service-de-publication-d-articles">Correction TP : Tester un service de publication d'articles</h3></div><div class="collapse__content"><section class="chapter"><h4 id="tape-1-et-2-entit-et-service" data-toc="tape-1-et-2-entit-et-service">&Eacute;tape 1 et 2 : Entit&eacute; et Service</h4><p id="-8fxxtq_224">Apr&egrave;s migration, votre service devrait ressembler &agrave; &ccedil;a :</p><div class="code-block" data-lang="php">
+// src/Service/PublicationManager.php
+namespace App\Service;
+
+use App\Entity\Article;
+use Doctrine\ORM\EntityManagerInterface;
+
+class PublicationManager
+{
+    private EntityManagerInterface $entityManager;
+
+    public function __construct(EntityManagerInterface $entityManager)
+    {
+        $this-&gt;entityManager = $entityManager;
+    }
+
+    public function publish(Article $article): bool
+    {
+        $article-&gt;setPublishedAt(new \DateTimeImmutable());
+
+        $this-&gt;entityManager-&gt;flush();
+
+        return true;
+    }
+}
+</div></section><section class="chapter"><h4 id="tape-3-et-4-le-test-unitaire" data-toc="tape-3-et-4-le-test-unitaire">&Eacute;tape 3 et 4 : Le test unitaire</h4><div class="code-block" data-lang="php">
+// tests/Service/PublicationManagerTest.php
+namespace App\Tests\Service;
+
+use App\Entity\Article;
+use App\Service\PublicationManager;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\TestCase;
+
+class PublicationManagerTest extends TestCase
+{
+    public function testPublish(): void
+    {
+        // ARRANGE
+        // Création de l'article à tester
+        $article = new Article();
+        // On vérifie l'état initial : pas de date de publication
+        $this-&gt;assertNull($article-&gt;getPublishedAt());
+
+        // Création du mock pour l'EntityManager
+        $entityManagerMock = $this-&gt;createMock(EntityManagerInterface::class);
+
+        // Configuration du mock : on s'attend à ce que la méthode 'flush'
+        // soit appelée exactement une fois.
+        $entityManagerMock-&gt;expects($this-&gt;once())-&gt;method('flush');
+
+        // Instanciation du service avec le mock
+        $publicationManager = new PublicationManager($entityManagerMock);
+
+        // ACT
+        $result = $publicationManager-&gt;publish($article);
+
+        // ASSERT
+        // On vérifie que la méthode a retourné true
+        $this-&gt;assertTrue($result);
+
+        // On vérifie que la date de publication a bien été ajoutée à l'objet
+        $this-&gt;assertNotNull($article-&gt;getPublishedAt());
+        $this-&gt;assertInstanceOf(\DateTimeImmutable::class, $article-&gt;getPublishedAt());
+    }
+}
+</div><p id="-8fxxtq_227">Ce test est un excellent exemple de test unitaire : il v&eacute;rifie la logique interne de la m&eacute;thode <code class="code" id="-8fxxtq_228">publish</code> (<code class="code" id="-8fxxtq_229">setPublishedAt</code> est appel&eacute;) et son interaction avec ses d&eacute;pendances (<code class="code" id="-8fxxtq_230">flush</code> est appel&eacute;), le tout sans jamais toucher &agrave; la base de donn&eacute;es.</p></section></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><div class="tabs" id="-8fxxtq_231" data-anchors="[-8fxxtq_232,-8fxxtq_233]"><div class="tabs__content" data-gtm="tab" id="-8fxxtq_232" data-title="Questions"><p id="-8fxxtq_234"><span class="control" id="-8fxxtq_238">Questions &agrave; choix multiple (une seule r&eacute;ponse correcte)</span></p><ol class="list _decimal" id="-8fxxtq_235" type="1"><li class="list__item" id="-8fxxtq_239"><p id="-8fxxtq_242">Lequel de ces &eacute;nonc&eacute;s ne repr&eacute;sente PAS un avantage des tests unitaires ? a) Ils garantissent que l'application est totalement exempte de bugs. b) Ils donnent confiance pour refactoriser le code. c) Ils servent de documentation technique pour les classes. d) Ils d&eacute;tectent rapidement les r&eacute;gressions apr&egrave;s une modification du code.</p></li><li class="list__item" id="-8fxxtq_240"><p id="-8fxxtq_243">Dans un test, &agrave; quoi sert un &quot;mock&quot; ? a) &Agrave; simuler des donn&eacute;es entrantes, comme des requ&ecirc;tes HTTP. b) &Agrave; remplacer une d&eacute;pendance d'une classe par un faux objet contr&ocirc;lable pour l'isoler. c) &Agrave; &eacute;crire des assertions plus complexes. d) &Agrave; acc&eacute;l&eacute;rer l'ex&eacute;cution de PHPUnit lui-m&ecirc;me.</p></li><li class="list__item" id="-8fxxtq_241"><p id="-8fxxtq_244">Quelle assertion PHPUnit utiliseriez-vous pour v&eacute;rifier qu'une variable contient bien une instance de la classe <code class="code" id="-8fxxtq_245">App\Entity\Article</code>? a) <code class="code" id="-8fxxtq_246">$this-&gt;assertEquals('App\Entity\Article', $variable);</code> b) <code class="code" id="-8fxxtq_247">$this-&gt;assertTrue($variable instanceof \App\Entity\Article);</code> c) <code class="code" id="-8fxxtq_248">$this-&gt;isInstanceOf(\App\Entity\Article::class, $variable);</code> d) <code class="code" id="-8fxxtq_249">$this-&gt;assertInstanceOf(\App\Entity\Article::class, $variable);</code></p></li></ol><p id="-8fxxtq_236"><span class="control" id="-8fxxtq_250">Questions ouvertes</span></p><ol class="list _decimal" id="-8fxxtq_237" type="1" start="4"><li class="list__item" id="-8fxxtq_251"><p id="-8fxxtq_253">Expliquez le principe &quot;Arrange, Act, Assert&quot; (AAA) avec vos propres mots.</p></li><li class="list__item" id="-8fxxtq_252"><p id="-8fxxtq_254">Pourquoi est-il crucial de ne pas faire d'appels &agrave; la base de donn&eacute;es ou &agrave; des API externes dans un test unitaire ?</p></li></ol></div><div class="tabs__content" data-gtm="tab" id="-8fxxtq_233" data-title="R&eacute;ponses"><ol class="list _decimal" id="-8fxxtq_255" type="1"><li class="list__item" id="-8fxxtq_256"><p id="-8fxxtq_261"><span class="control" id="-8fxxtq_262">a) Ils garantissent que l'application est totalement exempte de bugs.</span> C'est un mythe. Les tests ne prouvent que la pr&eacute;sence de bugs (s'ils &eacute;chouent), jamais leur absence totale. Ils ne peuvent pas tester des sc&eacute;narios que vous n'avez pas imagin&eacute;s.</p></li><li class="list__item" id="-8fxxtq_257"><p id="-8fxxtq_263"><span class="control" id="-8fxxtq_264">b) &Agrave; remplacer une d&eacute;pendance d'une classe par un faux objet contr&ocirc;lable pour l'isoler.</span> C'est la d&eacute;finition m&ecirc;me d'un mock dans le contexte des tests unitaires.</p></li><li class="list__item" id="-8fxxtq_258"><p id="-8fxxtq_265"><span class="control" id="-8fxxtq_266">d) <code class="code" id="-8fxxtq_267">$this-&gt;assertInstanceOf(\App\Entity\Article::class, $variable);</code></span> C'est l'assertion d&eacute;di&eacute;e pour v&eacute;rifier le type d'un objet.</p></li><li class="list__item" id="-8fxxtq_259"><p id="-8fxxtq_268"><span class="control" id="-8fxxtq_269">Arrange</span>: C'est la phase de pr&eacute;paration o&ugrave; l'on met en place tout le n&eacute;cessaire pour le test (cr&eacute;ation d'objets, de mocks). <span class="control" id="-8fxxtq_270">Act</span>: C'est l'action unique que l'on teste, l'appel de la m&eacute;thode cible. <span class="control" id="-8fxxtq_271">Assert</span>: C'est la phase de v&eacute;rification o&ugrave; l'on compare le r&eacute;sultat obtenu avec le r&eacute;sultat attendu.</p></li><li class="list__item" id="-8fxxtq_260"><p id="-8fxxtq_272">Il est crucial de ne pas faire d'appels externes pour garantir que les tests sont <span class="control" id="-8fxxtq_273">rapides</span>, <span class="control" id="-8fxxtq_274">fiables</span> et <span class="control" id="-8fxxtq_275">isol&eacute;s</span>. Les appels externes sont lents, peuvent &eacute;chouer pour des raisons ind&eacute;pendantes du code (r&eacute;seau, service tiers en panne), et emp&ecirc;chent de tester la logique de la classe de mani&egrave;re isol&eacute;e.</p></li></ol></div></div></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="-8fxxtq_276">Vous venez d'acqu&eacute;rir une des comp&eacute;tences les plus importantes d'un d&eacute;veloppeur professionnel : la capacit&eacute; &agrave; tester votre propre code. Vous savez d&eacute;sormais comment mettre en place un &quot;laboratoire de d&eacute;gustation&quot; pour chaque ingr&eacute;dient de votre application. Vous savez &eacute;crire des tests simples, mais surtout, vous savez utiliser les mocks pour ma&icirc;triser des situations complexes et isoler vos classes.</p><p id="-8fxxtq_277">Cette discipline va vous faire gagner un temps pr&eacute;cieux sur le long terme. Chaque test que vous &eacute;crivez est un garde-fou qui veillera sur votre code pour les mois et ann&eacute;es &agrave; venir.</p><p id="-8fxxtq_278">Notre cuisine (le back-end Symfony) est maintenant bien organis&eacute;e, performante, persistante et, surtout, de qualit&eacute; contr&ocirc;l&eacute;e. Il est grand temps d'ouvrir les portes de notre restaurant et de nous occuper de la salle et de l'exp&eacute;rience client. Dans le prochain module, nous allons changer de monde et nous plonger dans les fondements de React pour construire notre interface utilisateur !</p></section><section class="chapter"><h2 id="projets-pour-s-entra-ner" data-toc="projets-pour-s-entra-ner">Projets pour s'entra&icirc;ner</h2><ul class="list _bullet" id="-8fxxtq_279"><li class="list__item" id="-8fxxtq_280"><p id="-8fxxtq_283"><span class="control" id="-8fxxtq_285">Niveau D&eacute;butant : Tester un validateur</span></p><ul class="list _bullet" id="-8fxxtq_284"><li class="list__item" id="-8fxxtq_286"><p id="-8fxxtq_288"><span class="control" id="-8fxxtq_289">Objectif</span>: &Eacute;crire des tests pour une classe de validation simple.</p></li><li class="list__item" id="-8fxxtq_287"><p id="-8fxxtq_290"><span class="control" id="-8fxxtq_291">Piste technique</span>: Cr&eacute;ez un service <code class="code" id="-8fxxtq_292">EmailValidator</code> avec une m&eacute;thode <code class="code" id="-8fxxtq_293">isValid(string $email): bool</code>. La m&eacute;thode doit retourner <code class="code" id="-8fxxtq_294">true</code> si l'email contient un <code class="code" id="-8fxxtq_295">@</code> et <code class="code" id="-8fxxtq_296">false</code> sinon (validation tr&egrave;s basique). &Eacute;crivez plusieurs tests : un pour un email valide, un pour un email invalide, un pour une cha&icirc;ne vide.</p></li></ul></li><li class="list__item" id="-8fxxtq_281"><p id="-8fxxtq_297"><span class="control" id="-8fxxtq_299">Niveau Interm&eacute;diaire : Tester une interaction de service</span></p><ul class="list _bullet" id="-8fxxtq_298"><li class="list__item" id="-8fxxtq_300"><p id="-8fxxtq_302"><span class="control" id="-8fxxtq_303">Objectif</span>: Tester un service qui utilise un autre service.</p></li><li class="list__item" id="-8fxxtq_301"><p id="-8fxxtq_304"><span class="control" id="-8fxxtq_305">Piste technique</span>: Cr&eacute;ez un <code class="code" id="-8fxxtq_306">RegistrationService</code> qui d&eacute;pend de votre <code class="code" id="-8fxxtq_307">EmailValidator</code>. Sa m&eacute;thode <code class="code" id="-8fxxtq_308">register(string $email)</code> doit appeler l' <code class="code" id="-8fxxtq_309">EmailValidator</code>. Si l'email est valide, elle retourne <code class="code" id="-8fxxtq_310">true</code>, sinon <code class="code" id="-8fxxtq_311">false</code>. Dans votre test, mockez l' <code class="code" id="-8fxxtq_312">EmailValidator</code>. Testez les deux cas : quand le mock retourne <code class="code" id="-8fxxtq_313">true</code> et quand il retourne <code class="code" id="-8fxxtq_314">false</code>.</p></li></ul></li><li class="list__item" id="-8fxxtq_282"><p id="-8fxxtq_315"><span class="control" id="-8fxxtq_317">Niveau Avanc&eacute; : Tester la gestion d'exceptions</span></p><ul class="list _bullet" id="-8fxxtq_316"><li class="list__item" id="-8fxxtq_318"><p id="-8fxxtq_320"><span class="control" id="-8fxxtq_321">Objectif</span>: Tester qu'une m&eacute;thode l&egrave;ve bien une exception dans un cas d'erreur.</p></li><li class="list__item" id="-8fxxtq_319"><p id="-8fxxtq_322"><span class="control" id="-8fxxtq_323">Piste technique</span>: Cr&eacute;ez un <code class="code" id="-8fxxtq_324">PaymentService</code> qui d&eacute;pend d'un <code class="code" id="-8fxxtq_325">ExternalGateway</code> (une interface que vous cr&eacute;ez). Dans le test, mockez le <code class="code" id="-8fxxtq_326">Gateway</code>. Configurez le mock pour que sa m&eacute;thode <code class="code" id="-8fxxtq_327">processPayment()</code> l&egrave;ve une <code class="code" id="-8fxxtq_328">\Exception</code>. Dans votre service, la m&eacute;thode <code class="code" id="-8fxxtq_329">pay()</code> doit attraper cette exception et retourner <code class="code" id="-8fxxtq_330">false</code>. Dans le test, v&eacute;rifiez que le retour est bien <code class="code" id="-8fxxtq_331">false</code>. Pour aller plus loin, cherchez la m&eacute;thode <code class="code" id="-8fxxtq_332">expectException()</code> de PHPUnit pour tester qu'une exception est bien lev&eacute;e quand elle n'est pas attrap&eacute;e.</p></li></ul></li></ul></section><div class="last-modified">09 septembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-05.html" class="navigation-links__prev">Module 5 : Redis : cache et sessions</a><a href="module-07.html" class="navigation-links__next">Module 7 : React : fondements</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

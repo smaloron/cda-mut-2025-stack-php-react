@@ -1,0 +1,204 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-09-10T12:55:01.223056"><title>Module 10 : Docker / Docker Compose : environnement local | CDA stack PHP</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-la-r-volution-du-conteneur-maritime","level":0,"title":"Introduction : La révolution du conteneur maritime","anchor":"#introduction-la-r-volution-du-conteneur-maritime"},{"id":"l-essentiel-mettre-toute-notre-application-en-bo-tes","level":0,"title":"L\u0027essentiel : Mettre toute notre application en boîtes","anchor":"#l-essentiel-mettre-toute-notre-application-en-bo-tes"},{"id":"pour-aller-plus-loin-communication-et-variables-d-environnement","level":0,"title":"Pour aller plus loin : Communication et variables d\u0027environnement","anchor":"#pour-aller-plus-loin-communication-et-variables-d-environnement"},{"id":"tp-orchestrer-l-application-compl-te","level":0,"title":"TP : Orchestrer l\u0027application complète","anchor":"#tp-orchestrer-l-application-compl-te"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"projets-pour-s-entra-ner","level":0,"title":"Projets pour s\u0027entraîner","anchor":"#projets-pour-s-entra-ner"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 10 : Docker / Docker Compose : environnement local | CDA stack PHP"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA stack PHP Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-10.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 10 : Docker / Docker Compose : environnement local | CDA stack PHP"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-10.html#webpage",
+    "url": "writerside-documentation/module-10.html",
+    "name": "Module 10 : Docker / Docker Compose : environnement local | CDA stack PHP",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA stack PHP Help"
+}</script><!-- End Schema.org --></head><body data-id="module-10" data-main-title="Module 10 : Docker / Docker Compose : environnement local" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA stack PHP  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-10" id="module-10.md">Module 10 : Docker / Docker Compose : environnement local</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="-8fhz5j_11">&Agrave; la fin de ce module, vous serez capable de :</p><ul class="list _bullet" id="-8fhz5j_12"><li class="list__item" id="-8fhz5j_13"><p id="-8fhz5j_18"><span class="control" id="-8fhz5j_19">Expliquer</span> ce qu'est un conteneur et les avantages de la conteneurisation avec Docker.</p></li><li class="list__item" id="-8fhz5j_14"><p id="-8fhz5j_20"><span class="control" id="-8fhz5j_21">R&eacute;diger</span> un <code class="code" id="-8fhz5j_22">Dockerfile</code> pour cr&eacute;er une image personnalis&eacute;e pour une application Symfony.</p></li><li class="list__item" id="-8fhz5j_15"><p id="-8fhz5j_23"><span class="control" id="-8fhz5j_24">R&eacute;diger</span> un <code class="code" id="-8fhz5j_25">Dockerfile</code> pour cr&eacute;er une image personnalis&eacute;e pour une application Next.js.</p></li><li class="list__item" id="-8fhz5j_16"><p id="-8fhz5j_26"><span class="control" id="-8fhz5j_27">Orchestrer</span> l'ensemble de la stack (back-end, front-end, base de donn&eacute;es, cache) avec un seul fichier <code class="code" id="-8fhz5j_28">docker-compose.yml</code>.</p></li><li class="list__item" id="-8fhz5j_17"><p id="-8fhz5j_29"><span class="control" id="-8fhz5j_30">G&eacute;rer</span> la persistance des donn&eacute;es et le rechargement du code en direct &agrave; l'aide des volumes Docker.</p></li></ul></section><section class="chapter"><h2 id="introduction-la-r-volution-du-conteneur-maritime" data-toc="introduction-la-r-volution-du-conteneur-maritime">Introduction : La r&eacute;volution du conteneur maritime</h2><p id="-8fhz5j_31">Avant les ann&eacute;es 1960, charger un bateau &eacute;tait un cauchemar logistique. Des sacs de caf&eacute; &agrave; c&ocirc;t&eacute; de caisses de vinyles et de pi&egrave;ces de voiture... tout &eacute;tait en vrac. C'&eacute;tait lent, inefficace et co&ucirc;teux. Puis est arriv&eacute; le **conteneur maritime ** : une bo&icirc;te en m&eacute;tal standardis&eacute;e. Peu importe ce qu'il y a dedans, le conteneur se manipule de la m&ecirc;me mani&egrave;re partout dans le monde. C'est cette standardisation qui a r&eacute;volutionn&eacute; le commerce mondial.</p><p id="-8fhz5j_32"><span class="control" id="-8fhz5j_34">Docker</span> est le conteneur maritime du d&eacute;veloppement logiciel. Au lieu de vous livrer des &quot;sacs&quot; de code, de d&eacute;pendances, et un manuel d'installation, Docker vous livre une &quot;bo&icirc;te&quot; scell&eacute;e et standardis&eacute;e : un <span class="control" id="-8fhz5j_35">conteneur</span>. Ce conteneur contient TOUT ce dont votre application a besoin pour fonctionner : le code, le serveur web, les librairies, les variables d'environnement... Vous pouvez prendre cette bo&icirc;te et la faire tourner sur l'ordinateur de votre coll&egrave;gue, sur un serveur de test ou en production, et elle fonctionnera <span class="control" id="-8fhz5j_36">exactement de la m&ecirc;me mani&egrave;re</span>.</p><p id="-8fhz5j_33"><span class="control" id="-8fhz5j_37">Docker Compose</span>, c'est le <span class="control" id="-8fhz5j_38">capitaine du cargo</span>. Vous lui donnez le manifeste de la cargaison (<code class="code" id="-8fhz5j_39">docker-compose.yml</code>), et il s'occupe de charger tous les conteneurs (Symfony, Next.js, Postgres, Redis), de les brancher les uns aux autres et de les faire fonctionner en harmonie.</p></section><section class="chapter"><h2 id="l-essentiel-mettre-toute-notre-application-en-bo-tes" data-toc="l-essentiel-mettre-toute-notre-application-en-bo-tes">L'essentiel : Mettre toute notre application en bo&icirc;tes</h2><section class="chapter"><h3 id="1-le-dockerfile-la-notice-de-montage-de-notre-conteneur" data-toc="1-le-dockerfile-la-notice-de-montage-de-notre-conteneur">1. Le <code class="code" id="-8fhz5j_46">Dockerfile</code>: La notice de montage de notre conteneur</h3><p id="-8fhz5j_44">Un <code class="code" id="-8fhz5j_47">Dockerfile</code> (sans extension) est un fichier texte qui contient la recette, &eacute;tape par &eacute;tape, pour construire une * <span class="emphasis" id="-8fhz5j_48">image</span>* Docker. Une image est un mod&egrave;le, un &quot;plan&quot; pour nos conteneurs.</p><section class="chapter"><h4 id="le-dockerfile-pour-notre-back-end-symfony" data-toc="le-dockerfile-pour-notre-back-end-symfony">Le <code class="code" id="-8fhz5j_53">Dockerfile</code> pour notre back-end Symfony</h4><p id="-8fhz5j_50">Cr&eacute;ons un fichier <code class="code" id="-8fhz5j_54">Dockerfile</code> &agrave; la racine de notre projet Symfony (<code class="code" id="-8fhz5j_55">bloggy</code>).</p><div class="code-block" data-lang="dockerfile">
+# Dockerfile (dans le projet bloggy)
+
+# Etape 1: On part d'une image de base officielle contenant PHP et Composer
+FROM php:8.2-fpm-alpine AS symfony_base
+
+# On installe quelques dépendances système nécessaires
+RUN apk add --no-cache \
+    icu-dev \
+    libzip-dev \
+    postgresql-dev
+
+# On configure et installe les extensions PHP dont Symfony a besoin
+RUN docker-php-ext-configure pgsql &amp;&amp; \
+    docker-php-ext-install \
+    intl \
+    pdo_pgsql \
+    pgsql \
+    zip
+
+# On copie Composer depuis son image officielle
+COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
+
+# On définit le répertoire de travail dans le conteneur
+WORKDIR /app
+
+# Etape 2: On gère les dépendances Composer
+# On copie uniquement les fichiers de dépendances d'abord
+COPY composer.json composer.lock ./
+# On installe les dépendances. Si les fichiers n'ont pas changé,
+# Docker utilisera le cache pour cette étape, c'est très rapide.
+RUN composer install --prefer-dist --no-scripts --no-dev --no-autoloader
+
+# Etape 3: On copie le reste de notre application
+COPY . .
+
+# On génère l'autoloader optimisé de Composer
+RUN composer dump-autoload --optimize --classmap-authoritative --no-dev
+
+# On exécute les scripts de fin d'installation de Symfony
+RUN composer run-script post-install-cmd
+
+# On change les permissions pour que le serveur web puisse écrire dans var/ et var/log
+RUN chown -R www-data:www-data var
+
+# L'image finale est une copie propre de notre build
+FROM symfony_base AS symfony_app
+COPY --from=symfony_base /app /app
+# La commande par défaut du conteneur sera de lancer PHP-FPM
+CMD [&quot;php-fpm&quot;]
+</div><p id="-8fhz5j_52">Ce fichier semble complexe, mais il est tr&egrave;s logique. Il pr&eacute;pare un environnement PHP parfait pour Symfony, installe les d&eacute;pendances, puis copie notre code.</p></section></section><section class="chapter"><h3 id="2-docker-compose-yml-le-manifeste-de-la-cargaison" data-toc="2-docker-compose-yml-le-manifeste-de-la-cargaison">2. <code class="code" id="-8fhz5j_60">docker-compose.yml</code>: Le manifeste de la cargaison</h3><p id="-8fhz5j_57">Maintenant, nous allons orchestrer tous nos services. &Agrave; la <span class="control" id="-8fhz5j_61">racine de votre espace de travail</span> (c'est-&agrave;-dire au-dessus de <code class="code" id="-8fhz5j_62">bloggy</code> et <code class="code" id="-8fhz5j_63">bloggy-next</code>), cr&eacute;ez un fichier <code class="code" id="-8fhz5j_64">docker-compose.yml</code>.</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # Service de la base de données (on le connaît déjà)
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-bloggy_db}
+      POSTGRES_USER: ${POSTGRES_USER:-db_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-db_password}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - &quot;5432:5432&quot;
+
+  # Service de cache (on le connaît aussi)
+  cache:
+    image: redis:7-alpine
+    ports:
+      - &quot;6379:6379&quot;
+
+  # Notre service Back-end Symfony
+  backend:
+    # Au lieu de 'image', on utilise 'build' pour construire depuis notre Dockerfile
+    build:
+      context: ./bloggy # Le chemin vers le projet Symfony
+      dockerfile: Dockerfile
+    volumes:
+      # On synchronise notre code local avec le code dans le conteneur
+      # pour voir les changements en direct !
+      - ./bloggy:/app
+    depends_on:
+      - database # On s'assure que la BDD démarre avant le back-end
+
+  # On a besoin d'un serveur web (Nginx) pour servir notre application PHP
+  nginx:
+    image: nginx:1.25-alpine
+    ports:
+      - &quot;8000:80&quot;
+    volumes:
+      # On monte notre code pour que Nginx y accède
+      - ./bloggy:/app
+      # On monte notre propre fichier de configuration Nginx
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+</div><aside class="prompt" data-type="warning" data-title="Configuration de Nginx" id="-8fhz5j_59"><p>Ce `docker-compose.yml` n&eacute;cessite un fichier de configuration pour Nginx. Cr&eacute;ez un dossier `docker/nginx/` &agrave; la racine de votre espace de travail et mettez-y un fichier `default.conf` : </p><div class="code-block" data-lang="nginx">
+# docker/nginx/default.conf
+server {
+    listen 80;
+    server_name localhost;
+    root /app/public;
+
+    location / {
+        try_files $uri /index.php$is_args$args;
+    }
+
+    location ~ ^/index\.php(/|$) {
+        fastcgi_pass backend:9000; # 'backend' est le nom de notre service Symfony !
+        fastcgi_split_path_info ^(.+\.php)(/.*)$;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+}
+</div></aside></section><section class="chapter"><h3 id="exercice-1-dockeriser-le-front-end" data-toc="exercice-1-dockeriser-le-front-end">Exercice 1 : Dockeriser le front-end</h3><p id="-8fhz5j_66"><span class="control" id="-8fhz5j_69">&Eacute;nonc&eacute;</span>: En vous inspirant du <code class="code" id="-8fhz5j_70">Dockerfile</code> du back-end, cr&eacute;ez un <code class="code" id="-8fhz5j_71">Dockerfile</code> &agrave; la racine de votre projet Next.js (<code class="code" id="-8fhz5j_72">bloggy-next</code>). Il doit :</p><ol class="list _decimal" id="-8fhz5j_67" type="1"><li class="list__item" id="-8fhz5j_73"><p id="-8fhz5j_79">Partir d'une image de base <code class="code" id="-8fhz5j_80">node:20-alpine</code>.</p></li><li class="list__item" id="-8fhz5j_74"><p id="-8fhz5j_81">D&eacute;finir un r&eacute;pertoire de travail <code class="code" id="-8fhz5j_82">/app</code>.</p></li><li class="list__item" id="-8fhz5j_75"><p id="-8fhz5j_83">Copier <code class="code" id="-8fhz5j_84">package.json</code> et <code class="code" id="-8fhz5j_85">package-lock.json</code>.</p></li><li class="list__item" id="-8fhz5j_76"><p id="-8fhz5j_86">Lancer <code class="code" id="-8fhz5j_87">npm install</code>.</p></li><li class="list__item" id="-8fhz5j_77"><p id="-8fhz5j_88">Copier le reste du code.</p></li><li class="list__item" id="-8fhz5j_78"><p id="-8fhz5j_89">La commande finale pour lancer le serveur de d&eacute;veloppement doit &ecirc;tre <code class="code" id="-8fhz5j_90">npm run dev</code>.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="code-block" data-lang="dockerfile">
+# Dockerfile (dans le projet bloggy-next)
+
+# Etape 1: Image de base
+FROM node:20-alpine AS base
+
+# On définit le répertoire de travail
+WORKDIR /app
+
+# Etape 2: Installation des dépendances
+COPY package*.json ./
+RUN npm install
+
+# Etape 3: Copie du code de l'application
+COPY . .
+
+# On expose le port 3000 (port par défaut de Next.js)
+EXPOSE 3000
+
+# Etape 4: Commande de démarrage
+CMD [&quot;npm&quot;, &quot;run&quot;, &quot;dev&quot;]
+</div></div></div></section></section></section><section class="chapter"><h2 id="pour-aller-plus-loin-communication-et-variables-d-environnement" data-toc="pour-aller-plus-loin-communication-et-variables-d-environnement">Pour aller plus loin : Communication et variables d'environnement</h2><p id="-8fhz5j_92">Maintenant que nous avons notre <code class="code" id="-8fhz5j_100">Dockerfile</code> pour le front, ajoutons-le &agrave; <code class="code" id="-8fhz5j_101">docker-compose.yml</code>.</p><div class="code-block" data-lang="yaml">
+# docker-compose.yml (version finale)
+# ... (services database, cache, backend, nginx)
+
+# Notre service Front-end Next.js
+frontend:
+  build:
+    context: ./bloggy-next # Le chemin vers le projet Next.js
+    dockerfile: Dockerfile
+  volumes:
+    - ./bloggy-next:/app
+    # On ignore node_modules pour utiliser celui du conteneur, plus performant
+    - /app/node_modules
+  ports:
+    - &quot;3000:3000&quot;
+  depends_on:
+    - backend
+</div><p id="-8fhz5j_94"><span class="control" id="-8fhz5j_102">Le point crucial : comment les conteneurs communiquent ?</span> Docker Compose cr&eacute;e un r&eacute;seau priv&eacute; virtuel pour tous les services de votre fichier. Chaque service est accessible via son nom.</p><p id="-8fhz5j_95">Cela signifie que dans notre code Next.js, l'URL de l'API Symfony ne sera plus <code class="code" id="-8fhz5j_103">http://localhost:8000</code> mais <code class="code" id="-8fhz5j_104">http://nginx:80</code>! (On appelle Nginx, pas le service PHP directement).</p><p id="-8fhz5j_96">Pour g&eacute;rer cela proprement, on utilise les variables d'environnement.</p><ol class="list _decimal" id="-8fhz5j_97" type="1"><li class="list__item" id="-8fhz5j_105"><p id="-8fhz5j_107">Dans <code class="code" id="-8fhz5j_109">docker-compose.yml</code>, pour le service <code class="code" id="-8fhz5j_110">frontend</code>:</p><div class="code-block" data-lang="yaml">
+frontend:
+  # ...
+  environment:
+    # On définit une variable d'environnement pour le conteneur front
+    NEXT_PUBLIC_API_URL: http://nginx # On utilise le nom du service nginx
+</div></li><li class="list__item" id="-8fhz5j_106"><p id="-8fhz5j_111">Dans notre code Next.js, on utilise cette variable :</p><div class="code-block" data-lang="javascript">
+// Dans getServerSideProps
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const response = await fetch(`${apiUrl}/api/articles`);
+</div><p id="-8fhz5j_113">Le <code class="code" id="-8fhz5j_114">|| 'http://localhost:8000'</code> sert de fallback si on lance Next.js sans Docker.</p></li></ol><p id="-8fhz5j_98">M&ecirc;me chose pour Symfony : il doit appeler la base de donn&eacute;es sur l'h&ocirc;te <code class="code" id="-8fhz5j_115">database</code>, pas <code class="code" id="-8fhz5j_116">127.0.0.1</code>.</p><ol class="list _decimal" id="-8fhz5j_99" type="1"><li class="list__item" id="-8fhz5j_117"><p id="-8fhz5j_118">Dans <code class="code" id="-8fhz5j_121">docker-compose.yml</code>, pour le service <code class="code" id="-8fhz5j_122">backend</code>:</p><div class="code-block" data-lang="yaml">
+backend:
+  # ...
+  environment:
+    DATABASE_URL: &quot;postgresql://${POSTGRES_USER:-db_user}:${POSTGRES_PASSWORD:-db_password}@database:5432/${POSTGRES_DB:-bloggy_db}?serverVersion=16&amp;charset=utf8&quot;
+    REDIS_URL: &quot;redis://cache:6379&quot;
+</div><p id="-8fhz5j_120">On a remplac&eacute; <code class="code" id="-8fhz5j_123">127.0.0.1</code> par <code class="code" id="-8fhz5j_124">database</code> et <code class="code" id="-8fhz5j_125">cache</code>.</p></li></ol></section><section class="chapter"><h2 id="tp-orchestrer-l-application-compl-te" data-toc="tp-orchestrer-l-application-compl-te">TP : Orchestrer l'application compl&egrave;te</h2><p id="-8fhz5j_126"><span class="control" id="-8fhz5j_130">&Eacute;nonc&eacute; :</span></p><p id="-8fhz5j_127">C'est le moment de tout assembler.</p><ol class="list _decimal" id="-8fhz5j_128" type="1"><li class="list__item" id="-8fhz5j_131"><p id="-8fhz5j_135"><span class="control" id="-8fhz5j_137">&Eacute;tape 1 : Pr&eacute;paration des fichiers.</span></p><ul class="list _bullet" id="-8fhz5j_136"><li class="list__item" id="-8fhz5j_138"><p id="-8fhz5j_142">Placez vos projets <code class="code" id="-8fhz5j_143">bloggy</code> et <code class="code" id="-8fhz5j_144">bloggy-next</code> dans un m&ecirc;me dossier parent.</p></li><li class="list__item" id="-8fhz5j_139"><p id="-8fhz5j_145">Cr&eacute;ez le <code class="code" id="-8fhz5j_146">Dockerfile</code> pour <code class="code" id="-8fhz5j_147">bloggy</code> (back-end).</p></li><li class="list__item" id="-8fhz5j_140"><p id="-8fhz5j_148">Cr&eacute;ez le <code class="code" id="-8fhz5j_149">Dockerfile</code> pour <code class="code" id="-8fhz5j_150">bloggy-next</code> (front-end).</p></li><li class="list__item" id="-8fhz5j_141"><p id="-8fhz5j_151">&Agrave; la racine (au-dessus des deux projets), cr&eacute;ez le dossier <code class="code" id="-8fhz5j_152">docker/nginx/default.conf</code> avec le contenu fourni.</p></li></ul></li><li class="list__item" id="-8fhz5j_132"><p id="-8fhz5j_153"><span class="control" id="-8fhz5j_155">&Eacute;tape 2 : Cr&eacute;ation du <code class="code" id="-8fhz5j_156">docker-compose.yml</code>.</span></p><ul class="list _bullet" id="-8fhz5j_154"><li class="list__item" id="-8fhz5j_157"><p id="-8fhz5j_160">&Agrave; la racine, cr&eacute;ez le fichier <code class="code" id="-8fhz5j_161">docker-compose.yml</code>.</p></li><li class="list__item" id="-8fhz5j_158"><p id="-8fhz5j_162">D&eacute;clarez les 5 services : <code class="code" id="-8fhz5j_163">database</code>, <code class="code" id="-8fhz5j_164">cache</code>, <code class="code" id="-8fhz5j_165">backend</code>, <code class="code" id="-8fhz5j_166">nginx</code>, <code class="code" id="-8fhz5j_167">frontend</code>.</p></li><li class="list__item" id="-8fhz5j_159"><p id="-8fhz5j_168">Utilisez la configuration compl&egrave;te vue dans ce module.</p></li></ul></li><li class="list__item" id="-8fhz5j_133"><p id="-8fhz5j_169"><span class="control" id="-8fhz5j_171">&Eacute;tape 3 : Adaptation des variables d'environnement.</span></p><ul class="list _bullet" id="-8fhz5j_170"><li class="list__item" id="-8fhz5j_172"><p id="-8fhz5j_174">Dans le projet Symfony (<code class="code" id="-8fhz5j_175">bloggy</code>), modifiez le fichier <code class="code" id="-8fhz5j_176">.env</code> pour que <code class="code" id="-8fhz5j_177">DATABASE_URL</code> et <code class="code" id="-8fhz5j_178">REDIS_URL</code> pointent vers les noms de service (<code class="code" id="-8fhz5j_179">database</code>, <code class="code" id="-8fhz5j_180">cache</code>). Docker Compose surchargera ces valeurs avec celles de <code class="code" id="-8fhz5j_181">environment</code>, mais c'est une bonne pratique de les aligner.</p></li><li class="list__item" id="-8fhz5j_173"><p id="-8fhz5j_182">Dans le projet Next.js, modifiez vos appels <code class="code" id="-8fhz5j_183">fetch</code> pour utiliser une variable d'environnement <code class="code" id="-8fhz5j_184">NEXT_PUBLIC_API_URL</code> comme montr&eacute; pr&eacute;c&eacute;demment.</p></li></ul></li><li class="list__item" id="-8fhz5j_134"><p id="-8fhz5j_185"><span class="control" id="-8fhz5j_187">&Eacute;tape 4 : Lancement et test.</span></p><ul class="list _bullet" id="-8fhz5j_186"><li class="list__item" id="-8fhz5j_188"><p id="-8fhz5j_192">Depuis la racine de votre espace de travail, lancez la commande <code class="code" id="-8fhz5j_193">docker-compose up --build -d</code>. L'option <code class="code" id="-8fhz5j_194">--build</code> force la reconstruction des images.</p></li><li class="list__item" id="-8fhz5j_189"><p id="-8fhz5j_195">Attendez que tout d&eacute;marre. Utilisez <code class="code" id="-8fhz5j_196">docker-compose logs -f</code> pour voir les journaux.</p></li><li class="list__item" id="-8fhz5j_190"><p id="-8fhz5j_197">Acc&eacute;dez &agrave; <code class="code" id="-8fhz5j_198">http://localhost:3000</code>. Votre application Next.js devrait s'afficher.</p></li><li class="list__item" id="-8fhz5j_191"><p id="-8fhz5j_199">Naviguez vers la page des articles. Les donn&eacute;es devraient &ecirc;tre charg&eacute;es depuis votre API Symfony, elle-m&ecirc;me conteneuris&eacute;e !</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-tp-orchestrer-l-application-compl-te" data-toc="correction-tp-orchestrer-l-application-compl-te">Correction TP : Orchestrer l'application compl&egrave;te</h3></div><div class="collapse__content"><p id="-8fhz5j_200">Ce TP consiste &agrave; cr&eacute;er l'architecture de fichiers et les fichiers de configuration d&eacute;crits tout au long de ce module. Si vous avez suivi chaque &eacute;tape, vous avez d&eacute;j&agrave; la solution !</p><p id="-8fhz5j_201"><span class="control" id="-8fhz5j_206">Structure de fichiers finale :</span></p><div class="code-block" data-lang="none">
+mon-super-projet/
+├── bloggy/
+│   ├── src/
+│   ├── ...
+│   └── Dockerfile
+├── bloggy-next/
+│   ├── src/
+│   ├── ...
+│   └── Dockerfile
+├── docker/
+│   └── nginx/
+│       └── default.conf
+└── docker-compose.yml
+</div><p id="-8fhz5j_203"><span class="control" id="-8fhz5j_207">Points de v&eacute;rification cl&eacute;s :</span></p><ul class="list _bullet" id="-8fhz5j_204"><li class="list__item" id="-8fhz5j_208"><p id="-8fhz5j_213">Le <code class="code" id="-8fhz5j_214">context</code> dans le <code class="code" id="-8fhz5j_215">docker-compose.yml</code> pointe bien vers les bons dossiers (<code class="code" id="-8fhz5j_216">./bloggy</code>, <code class="code" id="-8fhz5j_217">./bloggy-next</code>).</p></li><li class="list__item" id="-8fhz5j_209"><p id="-8fhz5j_218">Les volumes sont correctement configur&eacute;s pour le live-reloading.</p></li><li class="list__item" id="-8fhz5j_210"><p id="-8fhz5j_219">Les variables d'environnement dans le <code class="code" id="-8fhz5j_220">docker-compose.yml</code> utilisent les noms de service (<code class="code" id="-8fhz5j_221">database</code>, <code class="code" id="-8fhz5j_222">cache</code>, <code class="code" id="-8fhz5j_223">nginx</code>) pour la communication inter-conteneurs.</p></li><li class="list__item" id="-8fhz5j_211"><p id="-8fhz5j_224">Vos fichiers <code class="code" id="-8fhz5j_225">.env</code> (ou votre code) dans les applications respectives sont pr&ecirc;ts &agrave; utiliser ces nouvelles URLs.</p></li><li class="list__item" id="-8fhz5j_212"><p id="-8fhz5j_226">La commande <code class="code" id="-8fhz5j_227">docker-compose up --build</code> est lanc&eacute;e depuis le dossier <code class="code" id="-8fhz5j_228">mon-super-projet/</code>.</p></li></ul><p id="-8fhz5j_205">Si tout fonctionne, vous avez r&eacute;ussi &agrave; cr&eacute;er un environnement de d&eacute;veloppement full-stack, portable, reproductible et isol&eacute;. C'est une comp&eacute;tence extr&ecirc;mement recherch&eacute;e !</p></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><div class="tabs" id="-8fhz5j_229" data-anchors="[-8fhz5j_230,-8fhz5j_231]"><div class="tabs__content" data-gtm="tab" id="-8fhz5j_230" data-title="Questions"><p id="-8fhz5j_232"><span class="control" id="-8fhz5j_236">Questions &agrave; choix multiple (une seule r&eacute;ponse correcte)</span></p><ol class="list _decimal" id="-8fhz5j_233" type="1"><li class="list__item" id="-8fhz5j_237"><p id="-8fhz5j_240">Quelle est la commande pour construire et d&eacute;marrer tous les services d&eacute;finis dans un <code class="code" id="-8fhz5j_242">docker-compose.yml</code> en arri&egrave;re-plan ?</p><ul class="list _bullet" id="-8fhz5j_241"><li class="list__item" id="-8fhz5j_243"><p id="-8fhz5j_247">a) <code class="code" id="-8fhz5j_248">docker run -d .</code></p></li><li class="list__item" id="-8fhz5j_244"><p id="-8fhz5j_249">b) <code class="code" id="-8fhz5j_250">docker-compose start --build</code></p></li><li class="list__item" id="-8fhz5j_245"><p id="-8fhz5j_251">c) <code class="code" id="-8fhz5j_252">docker-compose up -d --build</code></p></li><li class="list__item" id="-8fhz5j_246"><p id="-8fhz5j_253">d) <code class="code" id="-8fhz5j_254">docker build -c docker-compose.yml</code></p></li></ul></li><li class="list__item" id="-8fhz5j_238"><p id="-8fhz5j_255">Dans un <code class="code" id="-8fhz5j_257">docker-compose.yml</code>, comment un conteneur &quot;frontend&quot; peut-il envoyer une requ&ecirc;te &agrave; un conteneur &quot;backend&quot; ?</p><ul class="list _bullet" id="-8fhz5j_256"><li class="list__item" id="-8fhz5j_258"><p id="-8fhz5j_262">a) En utilisant l'adresse IP <code class="code" id="-8fhz5j_263">127.0.0.1</code> et le port expos&eacute; sur la machine h&ocirc;te.</p></li><li class="list__item" id="-8fhz5j_259"><p id="-8fhz5j_264">b) En utilisant le nom du service comme nom d'h&ocirc;te (ex: <code class="code" id="-8fhz5j_265">http://backend</code>).</p></li><li class="list__item" id="-8fhz5j_260"><p id="-8fhz5j_266">c) Docker ne permet pas aux conteneurs de communiquer entre eux.</p></li><li class="list__item" id="-8fhz5j_261"><p id="-8fhz5j_267">d) En utilisant l'ID du conteneur &quot;backend&quot;.</p></li></ul></li><li class="list__item" id="-8fhz5j_239"><p id="-8fhz5j_268">&Agrave; quoi sert la directive <code class="code" id="-8fhz5j_270">volumes</code> dans un service Docker Compose ?</p><ul class="list _bullet" id="-8fhz5j_269"><li class="list__item" id="-8fhz5j_271"><p id="-8fhz5j_275">a) &Agrave; d&eacute;finir la taille maximale du conteneur.</p></li><li class="list__item" id="-8fhz5j_272"><p id="-8fhz5j_276">b) &Agrave; installer des logiciels suppl&eacute;mentaires dans le conteneur.</p></li><li class="list__item" id="-8fhz5j_273"><p id="-8fhz5j_277">c) &Agrave; lier un dossier de la machine h&ocirc;te &agrave; un dossier &agrave; l'int&eacute;rieur du conteneur, pour la persistance des donn&eacute;es et le rechargement du code &agrave; chaud.</p></li><li class="list__item" id="-8fhz5j_274"><p id="-8fhz5j_278">d) &Agrave; contr&ocirc;ler le niveau sonore du ventilateur de l'ordinateur.</p></li></ul></li></ol><p id="-8fhz5j_234"><span class="control" id="-8fhz5j_279">Questions ouvertes</span></p><ol class="list _decimal" id="-8fhz5j_235" type="1" start="4"><li class="list__item" id="-8fhz5j_280"><p id="-8fhz5j_282">Expliquez la diff&eacute;rence entre une image Docker et un conteneur Docker en utilisant l'analogie de la programmation orient&eacute;e objet.</p></li><li class="list__item" id="-8fhz5j_281"><p id="-8fhz5j_283">Pourquoi est-il souvent pr&eacute;f&eacute;rable de monter le code source en tant que volume (<code class="code" id="-8fhz5j_284">./mon-projet:/app</code>) plut&ocirc;t que de le copier avec <code class="code" id="-8fhz5j_285">COPY</code> dans le <code class="code" id="-8fhz5j_286">Dockerfile</code> pendant le d&eacute;veloppement ?</p></li></ol></div><div class="tabs__content" data-gtm="tab" id="-8fhz5j_231" data-title="R&eacute;ponses"><ol class="list _decimal" id="-8fhz5j_287" type="1"><li class="list__item" id="-8fhz5j_288"><p id="-8fhz5j_293"><span class="control" id="-8fhz5j_294">c) <code class="code" id="-8fhz5j_298">docker-compose up -d --build</code></span>. <code class="code" id="-8fhz5j_295">up</code> d&eacute;marre (et cr&eacute;e si besoin), <code class="code" id="-8fhz5j_296">-d</code> pour le mode d&eacute;tach&eacute; (arri&egrave;re-plan), et <code class="code" id="-8fhz5j_297">--build</code> pour forcer la reconstruction des images.</p></li><li class="list__item" id="-8fhz5j_289"><p id="-8fhz5j_299"><span class="control" id="-8fhz5j_300">b) En utilisant le nom du service comme nom d'h&ocirc;te (ex: <code class="code" id="-8fhz5j_301">http://backend</code>)</span>. Docker Compose configure automatiquement un r&eacute;seau interne o&ugrave; les services sont r&eacute;solus par leur nom.</p></li><li class="list__item" id="-8fhz5j_290"><p id="-8fhz5j_302"><span class="control" id="-8fhz5j_303">c) &Agrave; lier un dossier de la machine h&ocirc;te &agrave; un dossier &agrave; l'int&eacute;rieur du conteneur, pour la persistance des donn&eacute;es et le rechargement du code &agrave; chaud.</span> C'est la fonction essentielle des volumes &quot;bind mount&quot;.</p></li><li class="list__item" id="-8fhz5j_291"><p id="-8fhz5j_304">Dans l'analogie de la POO, une <span class="control" id="-8fhz5j_305">Image</span> Docker est une <span class="control" id="-8fhz5j_306">Classe</span>. C'est un mod&egrave;le, un plan, un blueprint. Il est en lecture seule. Un <span class="control" id="-8fhz5j_307">Conteneur</span> Docker est une <span class="control" id="-8fhz5j_308">Instance</span> de cette classe (un Objet). C'est une ex&eacute;cution vivante de l'image, avec son propre &eacute;tat et son propre cycle de vie. On peut cr&eacute;er de nombreux conteneurs (instances) &agrave; partir d'une seule image (classe).</p></li><li class="list__item" id="-8fhz5j_292"><p id="-8fhz5j_309">En d&eacute;veloppement, on modifie le code en permanence. Si on utilise <code class="code" id="-8fhz5j_310">COPY</code>, chaque changement de code nous obligerait &agrave; <span class="control" id="-8fhz5j_311">reconstruire l'image Docker</span> (<code class="code" id="-8fhz5j_312">docker-compose build</code>), ce qui est lent. En montant le code en tant que <span class="control" id="-8fhz5j_313">volume</span>, le conteneur voit les modifications du code sur la machine h&ocirc;te <span class="control" id="-8fhz5j_314">instantan&eacute;ment</span>. Les outils de rechargement &agrave; chaud (comme ceux de Next.js ou de Symfony avec <code class="code" id="-8fhz5j_315">server:watch</code>) fonctionnent alors parfaitement, ce qui acc&eacute;l&egrave;re consid&eacute;rablement le cycle de d&eacute;veloppement.</p></li></ol></div></div></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="-8fhz5j_316">Vous venez de ma&icirc;triser l'un des outils les plus transformateurs de la d&eacute;cennie dans le monde du d&eacute;veloppement. Fini les environnements de d&eacute;veloppement fragiles et les &quot;&ccedil;a marche sur ma machine&quot;. Avec Docker et Docker Compose, vous savez maintenant comment encapsuler et orchestrer des applications complexes pour garantir une reproductibilit&eacute; parfaite. Vous avez cr&eacute;&eacute; un v&eacute;ritable &quot;restaurant en kit&quot;, pr&ecirc;t &agrave; &ecirc;tre d&eacute;ploy&eacute; n'importe o&ugrave;.</p><p id="-8fhz5j_317">Justement, le &quot;n'importe o&ugrave;&quot; est notre prochaine destination. Avoir un environnement local portable, c'est fantastique. Mais le but ultime est de mettre notre application en ligne, &agrave; la disposition de millions d'utilisateurs, et de la faire tourner de mani&egrave;re fiable et scalable. Dans le prochain module, nous allons explorer comment d&eacute;ployer nos conteneurs sur des plateformes d'orchestration de production comme Kubernetes ou Docker Swarm.</p></section><section class="chapter"><h2 id="projets-pour-s-entra-ner" data-toc="projets-pour-s-entra-ner">Projets pour s'entra&icirc;ner</h2><ul class="list _bullet" id="-8fhz5j_318"><li class="list__item" id="-8fhz5j_319"><p id="-8fhz5j_322"><span class="control" id="-8fhz5j_324">Niveau D&eacute;butant : Dockeriser une application existante</span></p><ul class="list _bullet" id="-8fhz5j_323"><li class="list__item" id="-8fhz5j_325"><p id="-8fhz5j_327"><span class="control" id="-8fhz5j_328">Objectif</span>: S'entra&icirc;ner &agrave; &eacute;crire un <code class="code" id="-8fhz5j_329">Dockerfile</code>.</p></li><li class="list__item" id="-8fhz5j_326"><p id="-8fhz5j_330"><span class="control" id="-8fhz5j_331">Piste technique</span>: Prenez une petite application que vous avez d&eacute;j&agrave; faite (un petit projet en PHP, Python, ou Node.js) et &eacute;crivez un <code class="code" id="-8fhz5j_332">Dockerfile</code> pour elle. Essayez de construire l'image et de la lancer.</p></li></ul></li><li class="list__item" id="-8fhz5j_320"><p id="-8fhz5j_333"><span class="control" id="-8fhz5j_335">Niveau Interm&eacute;diaire : Ajouter un service &agrave; la stack</span></p><ul class="list _bullet" id="-8fhz5j_334"><li class="list__item" id="-8fhz5j_336"><p id="-8fhz5j_338"><span class="control" id="-8fhz5j_339">Objectif</span>: Ma&icirc;triser l'ajout de services dans Docker Compose.</p></li><li class="list__item" id="-8fhz5j_337"><p id="-8fhz5j_340"><span class="control" id="-8fhz5j_341">Piste technique</span>: Ajoutez un service Adminer (un outil de gestion de base de donn&eacute;es web) &agrave; votre <code class="code" id="-8fhz5j_342">docker-compose.yml</code> existant. L'image est <code class="code" id="-8fhz5j_343">adminer</code> sur Docker Hub. Vous devrez le lier au service <code class="code" id="-8fhz5j_344">database</code> et lui exposer un port (ex: <code class="code" id="-8fhz5j_345">8080</code>).</p></li></ul></li><li class="list__item" id="-8fhz5j_321"><p id="-8fhz5j_346"><span class="control" id="-8fhz5j_348">Niveau Avanc&eacute; : Optimiser les images Docker pour la production</span></p><ul class="list _bullet" id="-8fhz5j_347"><li class="list__item" id="-8fhz5j_349"><p id="-8fhz5j_351"><span class="control" id="-8fhz5j_352">Objectif</span>: Comprendre la construction d'images multi-&eacute;tapes.</p></li><li class="list__item" id="-8fhz5j_350"><p id="-8fhz5j_353"><span class="control" id="-8fhz5j_354">Piste technique</span>: Renseignez-vous sur les &quot;multi-stage builds&quot; dans Docker. Modifiez vos <code class="code" id="-8fhz5j_355">Dockerfile</code>s ( surtout celui de Next.js) pour avoir une &eacute;tape de &quot;build&quot; qui g&eacute;n&egrave;re les fichiers statiques de production (<code class="code" id="-8fhz5j_356">npm run build</code>), puis une &eacute;tape finale qui part d'une image Nginx minimale et ne fait que copier ces fichiers statiques. Le but est d'avoir une image finale beaucoup plus petite et plus s&eacute;curis&eacute;e, sans les d&eacute;pendances de d&eacute;veloppement.</p></li></ul></li></ul></section><div class="last-modified">09 septembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-09.html" class="navigation-links__prev">Module 9 : Int&eacute;gration front-back : API REST Symfony + fetch/axios</a><a href="module-11.html" class="navigation-links__next">Module 11 : Kubernetes / Swarm : d&eacute;ploiement conteneuris&eacute;</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

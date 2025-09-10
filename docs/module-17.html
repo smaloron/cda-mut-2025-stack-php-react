@@ -1,0 +1,227 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-09-10T12:55:01.244961"><title>Module 17 : Internationalisation (i18n) | CDA stack PHP</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction-le-restaurant-qui-s-adapte-ses-clients","level":0,"title":"Introduction : Le restaurant qui s\u0027adapte à ses clients","anchor":"#introduction-le-restaurant-qui-s-adapte-ses-clients"},{"id":"l-essentiel-rendre-notre-application-next-js-multilingue","level":0,"title":"L\u0027essentiel : Rendre notre application Next.js multilingue","anchor":"#l-essentiel-rendre-notre-application-next-js-multilingue"},{"id":"pour-aller-plus-loin-i18n-dans-next-js-avec-next-i18next","level":0,"title":"Pour aller plus loin : i18n dans Next.js avec next-i18next","anchor":"#pour-aller-plus-loin-i18n-dans-next-js-avec-next-i18next"},{"id":"tp-internationaliser-la-page-d-accueil-de-notre-blog","level":0,"title":"TP : Internationaliser la page d\u0027accueil de notre blog","anchor":"#tp-internationaliser-la-page-d-accueil-de-notre-blog"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"},{"id":"projets-pour-s-entra-ner","level":0,"title":"Projets pour s\u0027entraîner","anchor":"#projets-pour-s-entra-ner"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 17 : Internationalisation (i18n) | CDA stack PHP"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="CDA stack PHP Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-17.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 17 : Internationalisation (i18n) | CDA stack PHP"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-17.html#webpage",
+    "url": "writerside-documentation/module-17.html",
+    "name": "Module 17 : Internationalisation (i18n) | CDA stack PHP",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "CDA stack PHP Help"
+}</script><!-- End Schema.org --></head><body data-id="module-17" data-main-title="Module 17 : Internationalisation (i18n)" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>CDA stack PHP  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-17" id="module-17.md">Module 17 : Internationalisation (i18n)</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><p id="-8fdi8u_11">&Agrave; la fin de ce module, vous serez capable de :</p><ul class="list _bullet" id="-8fdi8u_12"><li class="list__item" id="-8fdi8u_13"><p id="-8fdi8u_18"><span class="control" id="-8fdi8u_19">Expliquer</span> ce qu'est l'internationalisation (i18n) et la localisation (l10n).</p></li><li class="list__item" id="-8fdi8u_14"><p id="-8fdi8u_20"><span class="control" id="-8fdi8u_21">Mettre en place</span> une librairie d'i18n comme <code class="code" id="-8fdi8u_22">react-i18next</code> dans une application Next.js.</p></li><li class="list__item" id="-8fdi8u_15"><p id="-8fdi8u_23"><span class="control" id="-8fdi8u_24">Organiser</span> les fichiers de traduction (JSON) pour diff&eacute;rentes langues.</p></li><li class="list__item" id="-8fdi8u_16"><p id="-8fdi8u_25"><span class="control" id="-8fdi8u_26">Traduire</span> des cha&icirc;nes de caract&egrave;res simples, g&eacute;rer le pluriel et les interpolations.</p></li><li class="list__item" id="-8fdi8u_17"><p id="-8fdi8u_27"><span class="control" id="-8fdi8u_28">Impl&eacute;menter</span> un s&eacute;lecteur de langue pour permettre &agrave; l'utilisateur de changer la langue de l'interface.</p></li></ul></section><section class="chapter"><h2 id="introduction-le-restaurant-qui-s-adapte-ses-clients" data-toc="introduction-le-restaurant-qui-s-adapte-ses-clients">Introduction : Le restaurant qui s'adapte &agrave; ses clients</h2><p id="-8fdi8u_29">Imaginez que vous ouvrez une succursale de votre restaurant &agrave; Tokyo. Allez-vous garder votre menu &eacute;crit en fran&ccedil;ais ? Bien s&ucirc;r que non. C'est le meilleur moyen de n'avoir aucun client. Un bon restaurateur fera l'effort de :</p><ol class="list _decimal" id="-8fdi8u_30" type="1"><li class="list__item" id="-8fdi8u_32"><p id="-8fdi8u_34"><span class="control" id="-8fdi8u_35">Pr&eacute;parer le terrain (Internationalisation - i18n)</span>: Il con&ccedil;oit sa cuisine et ses processus pour qu'ils soient flexibles. Il ne code pas en dur &quot;sel&quot; et &quot;poivre&quot; sur ses contenants, mais utilise des &eacute;tiquettes qu'il pourra changer. Il s'assure que ses caisses enregistreuses peuvent g&eacute;rer le Yen. C'est l'&eacute;tape de <span class="control" id="-8fdi8u_36">pr&eacute;paration technique</span> pour pouvoir supporter plusieurs langues et cultures. Le terme <code class="code" id="-8fdi8u_37">i18n</code> vient de l'anglais &quot;internationalization&quot; (un ' i', 18 lettres, un 'n').</p></li><li class="list__item" id="-8fdi8u_33"><p id="-8fdi8u_38"><span class="control" id="-8fdi8u_39">S'adapter au march&eacute; local (Localisation - l10n)</span>: Une fois sur place, il <span class="control" id="-8fdi8u_40">traduit</span> son menu en japonais. Il adapte les formats de date, les devises, et peut-&ecirc;tre m&ecirc;me certaines recettes pour plaire au palais local. C'est l' &eacute;tape de <span class="control" id="-8fdi8u_41">cr&eacute;ation du contenu</span> pour une langue et une r&eacute;gion sp&eacute;cifiques.</p></li></ol><p id="-8fdi8u_31">Dans ce module, nous allons d'abord pr&eacute;parer notre application &agrave; &ecirc;tre traduite (i18n), puis nous cr&eacute;erons les fichiers de traduction pour la rendre effectivement multilingue (l10n).</p></section><section class="chapter"><h2 id="l-essentiel-rendre-notre-application-next-js-multilingue" data-toc="l-essentiel-rendre-notre-application-next-js-multilingue">L'essentiel : Rendre notre application Next.js multilingue</h2><p id="-8fdi8u_42">Nous allons utiliser <code class="code" id="-8fdi8u_47">react-i18next</code> et <code class="code" id="-8fdi8u_48">i18next</code>, des librairies standards de l'&eacute;cosyst&egrave;me React pour g&eacute;rer l'i18n.</p><section class="chapter"><h3 id="1-installation-et-configuration" data-toc="1-installation-et-configuration">1. Installation et configuration</h3><section class="procedure-steps"><h3 id="-8fdi8u_49" data-toc="-8fdi8u_49">Mise en place de react-i18next</h3><ol class="list _decimal"><li class="list__item" id="-8fdi8u_50"><p><b id="-8fdi8u_55">Installer les d&eacute;pendances</b>: </p><div class="code-block" data-lang="bash">
+        npm install react-i18next i18next
+        </div></li><li class="list__item" id="-8fdi8u_51"><p><b id="-8fdi8u_57">Organiser les traductions</b>: Cr&eacute;ez une structure de dossiers pour vos fichiers de traduction. </p><div class="code-block" data-lang="none">
+        public/
+        └── locales/
+            ├── en/
+            │   └── common.json
+            └── fr/
+                └── common.json
+        </div></li><li class="list__item" id="-8fdi8u_52"><p><b id="-8fdi8u_59">Remplir les fichiers de traduction</b>: </p><div class="code-block" data-lang="json">
+        // public/locales/en/common.json
+        {
+          &quot;welcome_message&quot;: &quot;Welcome to our application!&quot;,
+          &quot;article_count_one&quot;: &quot;{{count}} article&quot;,
+          &quot;article_count_other&quot;: &quot;{{count}} articles&quot;
+        }
+        </div><div class="code-block" data-lang="json">
+        // public/locales/fr/common.json
+        {
+          &quot;welcome_message&quot;: &quot;Bienvenue sur notre application !&quot;,
+          &quot;article_count_one&quot;: &quot;{{count}} article&quot;,
+          &quot;article_count_other&quot;: &quot;{{count}} articles&quot;
+        }
+        </div></li><li class="list__item" id="-8fdi8u_53"><p><b id="-8fdi8u_62">Configurer i18next</b>: Cr&eacute;ez un fichier de configuration pour i18next. </p><div class="code-block" data-lang="javascript">
+        // src/i18n.js
+        import i18n from 'i18next';
+        import { initReactI18next } from 'react-i18next';
+
+        i18n
+          .use(initReactI18next) // Passe i18n à react-i18next
+          .init({
+            // On charge les traductions manuellement pour un exemple simple
+            resources: {
+              en: {
+                common: {
+                  &quot;welcome_message&quot;: &quot;Welcome to our application!&quot;,
+                  &quot;article_count_plural&quot;: &quot;{{count}} articles&quot;
+                }
+              },
+              fr: {
+                common: {
+                  &quot;welcome_message&quot;: &quot;Bienvenue sur notre application !&quot;,
+                  &quot;article_count_plural&quot;: &quot;{{count}} articles&quot;
+                }
+              }
+            },
+            lng: &quot;fr&quot;, // Langue par défaut
+            fallbackLng: &quot;en&quot;, // Langue de secours
+            interpolation: {
+              escapeValue: false // React s'occupe déjà de la protection XSS
+            },
+            ns: ['common'], // 'namespace' de traduction par défaut
+            defaultNS: 'common'
+          });
+        
+        export default i18n;
+        
+</div><aside class="prompt" data-type="warning" data-title="Chargement des traductions dans Next.js" id="-8fdi8u_64"><p id="-8fdi8u_65">Dans un projet Next.js r&eacute;el, on ne charge pas les ressources comme &ccedil;a. On utilise <code class="code" id="-8fdi8u_66">next-i18next</code> qui g&egrave;re le chargement des bons fichiers de langue c&ocirc;t&eacute; serveur (dans <code class="code" id="-8fdi8u_67">getStaticProps</code>/<code class="code" id="-8fdi8u_68">getServerSideProps</code>) pour une performance optimale. L'exemple ci-dessus est simplifi&eacute; pour illustrer les concepts de base.</p></aside></li><li class="list__item" id="-8fdi8u_54"><p><b id="-8fdi8u_69">Initialiser dans l'application</b>: Importez la configuration dans votre point d'entr&eacute;e. </p><div class="code-block" data-lang="javascript">
+        // src/pages/_app.js
+        import '../i18n'; // Importe le fichier de configuration
+        // ... le reste de votre _app.js
+        </div></li></ol></section></section><section class="chapter"><h3 id="2-utiliser-les-traductions-dans-les-composants" data-toc="2-utiliser-les-traductions-dans-les-composants">2. Utiliser les traductions dans les composants</h3><p id="-8fdi8u_71">Une fois la configuration en place, traduire du texte dans un composant est tr&egrave;s simple gr&acirc;ce au hook <code class="code" id="-8fdi8u_74">useTranslation</code>.</p><div class="code-block" data-lang="jsx">
+// src/components/Header.jsx
+import {useTranslation} from 'react-i18next';
+
+function Header() {
+    // Le hook 't' est la fonction de traduction
+    const {t} = useTranslation('common');
+
+    return (
+        &lt;header&gt;
+            {/* On utilise la fonction 't' avec la clé de traduction */}
+            &lt;h1&gt;{t('welcome_message')}&lt;/h1&gt;
+        &lt;/header&gt;
+    );
+}
+</div><p id="-8fdi8u_73"><code class="code" id="-8fdi8u_75">react-i18next</code> va automatiquement trouver la bonne traduction en fonction de la langue active.</p></section><section class="chapter"><h3 id="3-g-rer-le-pluriel-et-les-variables-interpolation" data-toc="3-g-rer-le-pluriel-et-les-variables-interpolation">3. G&eacute;rer le pluriel et les variables (interpolation)</h3><p id="-8fdi8u_76">La traduction est rarement statique. On a souvent besoin d'y ins&eacute;rer des variables ou de g&eacute;rer le pluriel.</p><div class="code-block" data-lang="jsx">
+// src/components/ArticleCounter.jsx
+import {useTranslation} from 'react-i18next';
+
+function ArticleCounter({count}) {
+    const {t} = useTranslation('common');
+
+    return (
+        &lt;div&gt;
+            {/*
+        Le deuxième argument de 't' est un objet d'options.
+        - 'count' est utilisé pour la gestion du pluriel.
+        - Les autres clés sont utilisées pour l'interpolation (remplacer {{...}}).
+      */}
+            &lt;p&gt;{t('article_count', {count: count})}&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+</div><p id="-8fdi8u_78"><code class="code" id="-8fdi8u_79">i18next</code> est assez intelligent pour choisir la bonne cl&eacute; en fonction de la valeur de <code class="code" id="-8fdi8u_80">count</code> et des r&egrave;gles de pluriel de la langue (<code class="code" id="-8fdi8u_81">_one</code>, <code class="code" id="-8fdi8u_82">_other</code>, <code class="code" id="-8fdi8u_83">_zero</code>, etc.).</p></section><section class="chapter"><h3 id="exercice-1-cr-er-un-s-lecteur-de-langue" data-toc="exercice-1-cr-er-un-s-lecteur-de-langue">Exercice 1 : Cr&eacute;er un s&eacute;lecteur de langue</h3><p id="-8fdi8u_84"><span class="control" id="-8fdi8u_86">&Eacute;nonc&eacute;</span>: Cr&eacute;ez un composant <code class="code" id="-8fdi8u_87">LanguageSwitcher.jsx</code> avec deux boutons : &quot;Fran&ccedil;ais&quot; et &quot;English&quot;. Au clic sur un bouton, la langue de toute l'application doit changer.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><div class="tabs" id="-8fdi8u_88" data-anchors="[-8fdi8u_89]"><div class="tabs__content" data-gtm="tab" id="-8fdi8u_89" data-title="R&eacute;ponse"><p id="-8fdi8u_90">Le hook <code class="code" id="-8fdi8u_93">useTranslation</code> nous donne aussi acc&egrave;s &agrave; l'instance <code class="code" id="-8fdi8u_94">i18n</code>, qui a une m&eacute;thode <code class="code" id="-8fdi8u_95">changeLanguage</code>.</p><div class="code-block" data-lang="jsx" data-title="JSX">
+// src/components/LanguageSwitcher.jsx
+import {useTranslation} from 'react-i18next';
+
+function LanguageSwitcher() {
+    const {i18n} = useTranslation();
+
+    const handleLanguageChange = (lang) =&gt; {
+        i18n.changeLanguage(lang);
+    };
+
+    return (
+        &lt;div&gt;
+            &lt;button
+                onClick={() =&gt; handleLanguageChange('fr')}
+                disabled={i18n.language === 'fr'}
+            &gt;
+                Français
+            &lt;/button&gt;
+            &lt;button
+                onClick={() =&gt; handleLanguageChange('en')}
+                disabled={i18n.language === 'en'}
+            &gt;
+                English
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+
+export default LanguageSwitcher;
+</div><p id="-8fdi8u_92">Vous pouvez maintenant placer ce composant n'importe o&ugrave; dans votre application pour permettre aux utilisateurs de changer de langue dynamiquement.</p></div></div></div></div></section></section></section><section class="chapter"><h2 id="pour-aller-plus-loin-i18n-dans-next-js-avec-next-i18next" data-toc="pour-aller-plus-loin-i18n-dans-next-js-avec-next-i18next">Pour aller plus loin : i18n dans Next.js avec <code class="code" id="-8fdi8u_104">next-i18next</code></h2><p id="-8fdi8u_97">Comme mentionn&eacute;, pour une int&eacute;gration parfaite avec le SSR/SSG de Next.js, la librairie <code class="code" id="-8fdi8u_105">next-i18next</code> est la solution recommand&eacute;e. Elle s'occupe de :</p><ul class="list _bullet" id="-8fdi8u_98"><li class="list__item" id="-8fdi8u_106"><p id="-8fdi8u_109">D&eacute;tecter la langue pr&eacute;f&eacute;r&eacute;e de l'utilisateur (via le navigateur ou l'URL).</p></li><li class="list__item" id="-8fdi8u_107"><p id="-8fdi8u_110">Charger uniquement les fichiers de traduction n&eacute;cessaires pour une page donn&eacute;e c&ocirc;t&eacute; serveur.</p></li><li class="list__item" id="-8fdi8u_108"><p id="-8fdi8u_111">Transmettre les traductions et la configuration au client via les <code class="code" id="-8fdi8u_112">props</code> de la page.</p></li></ul><p id="-8fdi8u_99">La configuration est un peu plus complexe :</p><ol class="list _decimal" id="-8fdi8u_100" type="1"><li class="list__item" id="-8fdi8u_113"><p id="-8fdi8u_116">On cr&eacute;e un fichier <code class="code" id="-8fdi8u_117">next-i18next.config.js</code>.</p></li><li class="list__item" id="-8fdi8u_114"><p id="-8fdi8u_118">On entoure notre <code class="code" id="-8fdi8u_119">_app.js</code> avec <code class="code" id="-8fdi8u_120">appWithTranslation</code>.</p></li><li class="list__item" id="-8fdi8u_115"><p id="-8fdi8u_121">Dans chaque page qui a besoin de traductions, on doit utiliser <code class="code" id="-8fdi8u_122">serverSideTranslations</code> &agrave; l'int&eacute;rieur de <code class="code" id="-8fdi8u_123">getStaticProps</code> ou <code class="code" id="-8fdi8u_124">getServerSideProps</code> pour charger les bons fichiers.</p></li></ol><p id="-8fdi8u_101"><span class="control" id="-8fdi8u_125">Exemple dans une page :</span></p><div class="code-block" data-lang="jsx">
+// src/pages/index.js
+import {useTranslation} from 'next-i18next';
+import {serverSideTranslations} from 'next-i18next/serverSideTranslations';
+
+export default function Home() {
+    const {t} = useTranslation('common');
+    return &lt;h1&gt;{t('welcome_message')}&lt;/h1&gt;;
+}
+
+// On charge les traductions pour le namespace 'common' pour la locale détectée
+export async function getStaticProps({locale}) {
+    return {
+        props: {
+            ...(await serverSideTranslations(locale, ['common'])),
+        },
+    };
+}
+</div><p id="-8fdi8u_103">Cette approche garantit que la page est pr&eacute;-rendue sur le serveur directement dans la bonne langue, ce qui est optimal pour le SEO et la performance.</p></section><section class="chapter"><h2 id="tp-internationaliser-la-page-d-accueil-de-notre-blog" data-toc="tp-internationaliser-la-page-d-accueil-de-notre-blog">TP : Internationaliser la page d'accueil de notre blog</h2><p id="-8fdi8u_126"><span class="control" id="-8fdi8u_130">&Eacute;nonc&eacute; :</span></p><p id="-8fdi8u_127">L'objectif est de traduire compl&egrave;tement la page d'accueil qui liste les articles.</p><ol class="list _decimal" id="-8fdi8u_128" type="1"><li class="list__item" id="-8fdi8u_131"><p id="-8fdi8u_135"><span class="control" id="-8fdi8u_137">&Eacute;tape 1 : Pr&eacute;paration.</span></p><ul class="list _bullet" id="-8fdi8u_136"><li class="list__item" id="-8fdi8u_138"><p id="-8fdi8u_140">Installez et configurez <code class="code" id="-8fdi8u_141">react-i18next</code> comme vu dans la premi&egrave;re partie (la version simplifi&eacute;e suffit pour le TP).</p></li><li class="list__item" id="-8fdi8u_139"><p id="-8fdi8u_142">Cr&eacute;ez les fichiers de traduction <code class="code" id="-8fdi8u_143">fr/common.json</code> et <code class="code" id="-8fdi8u_144">en/common.json</code>.</p></li></ul></li><li class="list__item" id="-8fdi8u_132"><p id="-8fdi8u_145"><span class="control" id="-8fdi8u_147">&Eacute;tape 2 : Ajouter les cl&eacute;s de traduction.</span></p><ul class="list _bullet" id="-8fdi8u_146"><li class="list__item" id="-8fdi8u_148"><p id="-8fdi8u_149">Ajoutez les cl&eacute;s suivantes dans vos fichiers JSON (et traduisez-les) :</p><ul class="list _bullet" id="-8fdi8u_150"><li class="list__item" id="-8fdi8u_151"><p id="-8fdi8u_155"><code class="code" id="-8fdi8u_156">home_title</code>: &quot;Nos Articles&quot;</p></li><li class="list__item" id="-8fdi8u_152"><p id="-8fdi8u_157"><code class="code" id="-8fdi8u_158">loading_articles</code>: &quot;Chargement des articles...&quot;</p></li><li class="list__item" id="-8fdi8u_153"><p id="-8fdi8u_159"><code class="code" id="-8fdi8u_160">error_loading_articles</code>: &quot;Erreur lors du chargement des articles.&quot;</p></li><li class="list__item" id="-8fdi8u_154"><p id="-8fdi8u_161"><code class="code" id="-8fdi8u_162">article_list_title</code>: &quot;Liste des derniers articles&quot;</p></li></ul></li></ul></li><li class="list__item" id="-8fdi8u_133"><p id="-8fdi8u_163"><span class="control" id="-8fdi8u_165">&Eacute;tape 3 : Traduire le composant.</span></p><ul class="list _bullet" id="-8fdi8u_164"><li class="list__item" id="-8fdi8u_166"><p id="-8fdi8u_168">Dans votre page <code class="code" id="-8fdi8u_169">src/pages/articles/index.js</code>, utilisez le hook <code class="code" id="-8fdi8u_170">useTranslation</code> pour r&eacute;cup&eacute;rer la fonction <code class="code" id="-8fdi8u_171">t</code>.</p></li><li class="list__item" id="-8fdi8u_167"><p id="-8fdi8u_172">Remplacez tous les textes statiques par des appels &agrave; <code class="code" id="-8fdi8u_173">t('key')</code>.</p></li></ul></li><li class="list__item" id="-8fdi8u_134"><p id="-8fdi8u_174"><span class="control" id="-8fdi8u_176">&Eacute;tape 4 : Mettre en place le s&eacute;lecteur de langue.</span></p><ul class="list _bullet" id="-8fdi8u_175"><li class="list__item" id="-8fdi8u_177"><p id="-8fdi8u_180">Cr&eacute;ez le composant <code class="code" id="-8fdi8u_181">LanguageSwitcher.jsx</code> de l'exercice 1.</p></li><li class="list__item" id="-8fdi8u_178"><p id="-8fdi8u_182">Ajoutez-le sur votre page d'accueil.</p></li><li class="list__item" id="-8fdi8u_179"><p id="-8fdi8u_183">V&eacute;rifiez que vous pouvez basculer entre le fran&ccedil;ais et l'anglais et que tous les textes de la page se mettent &agrave; jour correctement.</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-tp-internationaliser-la-page-d-accueil" data-toc="correction-tp-internationaliser-la-page-d-accueil">Correction TP : Internationaliser la page d'accueil</h3></div><div class="collapse__content"><section class="chapter"><h4 id="tape-1-2-fichiers-de-traduction" data-toc="tape-1-2-fichiers-de-traduction">&Eacute;tape 1 &amp; 2 : Fichiers de traduction</h4><div class="code-block" data-lang="json">
+// public/locales/fr/common.json
+{
+  &quot;home_title&quot;: &quot;Nos Articles&quot;,
+  &quot;loading_articles&quot;: &quot;Chargement des articles...&quot;,
+  &quot;error_loading_articles&quot;: &quot;Erreur lors du chargement des articles.&quot;,
+  &quot;article_list_title&quot;: &quot;Liste des derniers articles&quot;
+}
+</div><div class="code-block" data-lang="json">
+// public/locales/en/common.json
+{
+  &quot;home_title&quot;: &quot;Our Articles&quot;,
+  &quot;loading_articles&quot;: &quot;Loading articles...&quot;,
+  &quot;error_loading_articles&quot;: &quot;Error while loading articles.&quot;,
+  &quot;article_list_title&quot;: &quot;List of the latest articles&quot;
+}
+</div></section><section class="chapter"><h4 id="tape-3-4-la-page-articles-index-js" data-toc="tape-3-4-la-page-articles-index-js">&Eacute;tape 3 &amp; 4 : La page <code class="code" id="-8fdi8u_191">articles/index.js</code></h4><div class="code-block" data-lang="jsx">
+// src/pages/articles/index.js
+import Link from 'next/link';
+import {useTranslation} from 'react-i18next';
+import LanguageSwitcher from '../../components/LanguageSwitcher'; // Assurez-vous du chemin
+
+function ArticlesListPage({articles, error}) {
+    const {t} = useTranslation('common');
+
+    if (error) {
+        return &lt;p&gt;{t('error_loading_articles')}&lt;/p&gt;;
+    }
+
+    // Next.js gère le chargement côté serveur, donc on n'a pas vraiment d'état &quot;loading&quot; ici,
+    // mais on pourrait l'avoir pour une approche CSR.
+    if (!articles) {
+        return &lt;p&gt;{t('loading_articles')}&lt;/p&gt;;
+    }
+
+    return (
+        &lt;div&gt;
+            &lt;header style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}&gt;
+                &lt;h1&gt;{t('home_title')}&lt;/h1&gt;
+                &lt;LanguageSwitcher/&gt;
+            &lt;/header&gt;
+
+            &lt;h2&gt;{t('article_list_title')}&lt;/h2&gt;
+            &lt;ul&gt;
+                {articles.map((article) =&gt; (
+                    &lt;li key={article.id}&gt;
+                        &lt;Link href={`/articles/${article.id}`}&gt;
+                            &lt;a&gt;{article.title}&lt;/a&gt;
+                        &lt;/Link&gt;
+                    &lt;/li&gt;
+                ))}
+            &lt;/ul&gt;
+        &lt;/div&gt;
+    );
+}
+
+// La logique de fetching des données reste la même
+export async function getServerSideProps() {
+    try {
+        const response = await fetch('http://localhost:8000/api/articles');
+        if (!response.ok) throw new Error('API response not ok');
+        const articlesData = await response.json();
+        return {props: {articles: articlesData}};
+    } catch (error) {
+        return {props: {error: true, articles: null}};
+    }
+}
+
+export default ArticlesListPage;
+</div><p id="-8fdi8u_190">En lan&ccedil;ant l'application, vous devriez voir les textes en fran&ccedil;ais. En cliquant sur &quot;English&quot;, tous les titres devraient basculer en anglais instantan&eacute;ment.</p></section></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><div class="tabs" id="-8fdi8u_192" data-anchors="[-8fdi8u_193,-8fdi8u_194]"><div class="tabs__content" data-gtm="tab" id="-8fdi8u_193" data-title="Questions"><p id="-8fdi8u_195"><span class="control" id="-8fdi8u_199">Questions &agrave; choix multiple (une seule r&eacute;ponse correcte)</span></p><ol class="list _decimal" id="-8fdi8u_196" type="1"><li class="list__item" id="-8fdi8u_200"><p id="-8fdi8u_203">Quelle est la diff&eacute;rence entre i18n et l10n ?</p><ul class="list _bullet" id="-8fdi8u_204"><li class="list__item" id="-8fdi8u_205"><p id="-8fdi8u_209">i18n est pour le front-end, l10n est pour le back-end.</p></li><li class="list__item" id="-8fdi8u_206"><p id="-8fdi8u_210">i18n est l'&eacute;tape technique de pr&eacute;paration de l'application au multilingue, l10n est l'&eacute;tape de traduction et d' adaptation culturelle du contenu.</p></li><li class="list__item" id="-8fdi8u_207"><p id="-8fdi8u_211">Il n'y a aucune diff&eacute;rence, ce sont des synonymes.</p></li><li class="list__item" id="-8fdi8u_208"><p id="-8fdi8u_212">i18n g&egrave;re le texte, l10n g&egrave;re les images et les dates.</p></li></ul></li><li class="list__item" id="-8fdi8u_201"><p id="-8fdi8u_213">Dans <code class="code" id="-8fdi8u_215">react-i18next</code>, quel hook est utilis&eacute; pour acc&eacute;der &agrave; la fonction de traduction <code class="code" id="-8fdi8u_216">t</code>?</p><ul class="list _bullet" id="-8fdi8u_214"><li class="list__item" id="-8fdi8u_217"><p id="-8fdi8u_221"><code class="code" id="-8fdi8u_222">useTranslate()</code></p></li><li class="list__item" id="-8fdi8u_218"><p id="-8fdi8u_223"><code class="code" id="-8fdi8u_224">useI18n()</code></p></li><li class="list__item" id="-8fdi8u_219"><p id="-8fdi8u_225"><code class="code" id="-8fdi8u_226">useContext(I18nContext)</code></p></li><li class="list__item" id="-8fdi8u_220"><p id="-8fdi8u_227"><code class="code" id="-8fdi8u_228">useTranslation()</code></p></li></ul></li><li class="list__item" id="-8fdi8u_202"><p id="-8fdi8u_229">Pour traduire la cha&icirc;ne &quot;Vous avez {} messages&quot;, comment passeriez-vous la variable <code class="code" id="-8fdi8u_231">count</code> &agrave; la fonction <code class="code" id="-8fdi8u_232">t</code>?</p><ul class="list _bullet" id="-8fdi8u_230"><li class="list__item" id="-8fdi8u_233"><p id="-8fdi8u_237"><code class="code" id="-8fdi8u_238">t('key', count)</code></p></li><li class="list__item" id="-8fdi8u_234"><p id="-8fdi8u_239"><code class="code" id="-8fdi8u_240">t('key', { count: count })</code></p></li><li class="list__item" id="-8fdi8u_235"><p id="-8fdi8u_241"><code class="code" id="-8fdi8u_242">t('key' + count)</code></p></li><li class="list__item" id="-8fdi8u_236"><p id="-8fdi8u_243"><code class="code" id="-8fdi8u_244">t('key').replace('{{count}}', count)</code></p></li></ul></li></ol><p id="-8fdi8u_197"><span class="control" id="-8fdi8u_245">Questions ouvertes</span></p><ol class="list _decimal" id="-8fdi8u_198" type="1" start="4"><li class="list__item" id="-8fdi8u_246"><p id="-8fdi8u_248">Pourquoi l'utilisation d'une librairie comme <code class="code" id="-8fdi8u_249">next-i18next</code> est-elle particuli&egrave;rement importante dans un projet Next.js par rapport &agrave; une simple application React (cr&eacute;&eacute;e avec Vite) ?</p></li><li class="list__item" id="-8fdi8u_247"><p id="-8fdi8u_250">Outre la traduction du texte, citez deux autres aspects de la localisation qui sont importants pour une application internationale.</p></li></ol></div><div class="tabs__content" data-gtm="tab" id="-8fdi8u_194" data-title="R&eacute;ponses"><p id="-8fdi8u_251"><span class="control" id="-8fdi8u_255">R&eacute;ponses aux questions &agrave; choix multiple</span></p><ol class="list _decimal" id="-8fdi8u_252" type="1"><li class="list__item" id="-8fdi8u_256"><p id="-8fdi8u_259"><span class="control" id="-8fdi8u_260">R&eacute;ponse correcte :</span> i18n est l'&eacute;tape technique de pr&eacute;paration de l'application au multilingue, l10n est l'&eacute;tape de traduction et d'adaptation culturelle du contenu.</p></li><li class="list__item" id="-8fdi8u_257"><p id="-8fdi8u_261"><span class="control" id="-8fdi8u_262">R&eacute;ponse correcte :</span> <code class="code" id="-8fdi8u_263">useTranslation()</code></p></li><li class="list__item" id="-8fdi8u_258"><p id="-8fdi8u_264"><span class="control" id="-8fdi8u_265">R&eacute;ponse correcte :</span> <code class="code" id="-8fdi8u_266">t('key', { count: count })</code></p></li></ol><p id="-8fdi8u_253"><span class="control" id="-8fdi8u_267">R&eacute;ponses aux questions ouvertes</span></p><ol class="list _decimal" id="-8fdi8u_254" type="1" start="4"><li class="list__item" id="-8fdi8u_268"><p id="-8fdi8u_270">Dans une simple application React (CSR), toute la logique i18n s'ex&eacute;cute c&ocirc;t&eacute; client. Dans Next.js, qui fait du rendu c&ocirc;t&eacute; serveur (SSR/SSG), il est crucial que le serveur puisse g&eacute;n&eacute;rer la page <span class="control" id="-8fdi8u_271">directement dans la bonne langue</span>. <code class="code" id="-8fdi8u_272">next-i18next</code> s'int&egrave;gre avec <code class="code" id="-8fdi8u_273">getServerSideProps</code>/<code class="code" id="-8fdi8u_274">getStaticProps</code> pour charger uniquement les traductions n&eacute;cessaires sur le serveur, ce qui est essentiel pour la performance (on n'envoie pas toutes les langues au client) et le SEO (les moteurs de recherche voient directement la page traduite).</p></li><li class="list__item" id="-8fdi8u_269"><p id="-8fdi8u_275">Deux autres aspects importants de la localisation sont :</p><ul class="list _bullet" id="-8fdi8u_276"><li class="list__item" id="-8fdi8u_277"><p id="-8fdi8u_280"><span class="control" id="-8fdi8u_281">Le formatage des nombres et des devises</span> (ex: 1,000.00$ en anglais vs 1 000,00 &euro; en fran&ccedil;ais).</p></li><li class="list__item" id="-8fdi8u_278"><p id="-8fdi8u_282"><span class="control" id="-8fdi8u_283">Le formatage des dates et des heures</span> (ex: MM/DD/YYYY aux &Eacute;tats-Unis vs DD/MM/YYYY en Europe).</p></li><li class="list__item" id="-8fdi8u_279"><p id="-8fdi8u_284">(Autres r&eacute;ponses valides : gestion des fuseaux horaires, adaptation des images ou des couleurs, respect des r&eacute;gulations locales comme le RGPD).</p></li></ul></li></ol></div></div></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="-8fdi8u_285">Votre application vient de briser la barri&egrave;re de la langue. Elle est maintenant pr&ecirc;te &agrave; conqu&eacute;rir le monde ! Vous savez comment structurer votre code et votre contenu pour supporter plusieurs langues, et comment utiliser des outils professionnels pour g&eacute;rer les traductions, le pluriel et les variables. Vous comprenez &eacute;galement les enjeux sp&eacute;cifiques de l'i18n dans un framework de rendu serveur comme Next.js.</p><p id="-8fdi8u_286">Notre restaurant peut maintenant imprimer son menu dans n'importe quelle langue. Mais que se passe-t-il si nous voulons ajouter un service de livraison avec un suivi de commande en temps r&eacute;el ? Ou si nous voulons que les chefs soient notifi&eacute;s instantan&eacute;ment d'une nouvelle commande sans avoir &agrave; rafra&icirc;chir leur &eacute;cran ? Pour cela, nous avons besoin d'une communication bidirectionnelle et instantan&eacute;e. Dans le prochain module, nous allons explorer le monde passionnant du temps r&eacute;el avec les WebSockets et Mercure.</p></section><section class="chapter"><h2 id="projets-pour-s-entra-ner" data-toc="projets-pour-s-entra-ner">Projets pour s'entra&icirc;ner</h2><ul class="list _bullet" id="-8fdi8u_287"><li class="list__item" id="-8fdi8u_288"><p id="-8fdi8u_291"><span class="control" id="-8fdi8u_293">Niveau D&eacute;butant : Formater des dates</span></p><ul class="list _bullet" id="-8fdi8u_292"><li class="list__item" id="-8fdi8u_294"><p id="-8fdi8u_296"><span class="control" id="-8fdi8u_297">Objectif</span>: S'entra&icirc;ner avec des librairies de formatage.</p></li><li class="list__item" id="-8fdi8u_295"><p id="-8fdi8u_298"><span class="control" id="-8fdi8u_299">Piste technique</span>: Utilisez la librairie <code class="code" id="-8fdi8u_300">date-fns</code> ou <code class="code" id="-8fdi8u_301">moment.js</code>. Dans votre composant qui affiche la date de cr&eacute;ation d'un article, utilisez <code class="code" id="-8fdi8u_302">i18n.language</code> pour d&eacute;tecter la langue active et formatez la date en cons&eacute;quence (ex: &quot;January 10, 2024&quot; en anglais, &quot;10 janvier 2024&quot; en fran&ccedil;ais).</p></li></ul></li><li class="list__item" id="-8fdi8u_289"><p id="-8fdi8u_303"><span class="control" id="-8fdi8u_305">Niveau Interm&eacute;diaire : Traductions dans Symfony</span></p><ul class="list _bullet" id="-8fdi8u_304"><li class="list__item" id="-8fdi8u_306"><p id="-8fdi8u_308"><span class="control" id="-8fdi8u_309">Objectif</span>: G&eacute;rer les traductions &eacute;galement c&ocirc;t&eacute; back-end.</p></li><li class="list__item" id="-8fdi8u_307"><p id="-8fdi8u_310"><span class="control" id="-8fdi8u_311">Piste technique</span>: Certains textes peuvent venir de l'API (ex: messages d'erreur de validation). Installez et configurez le composant <code class="code" id="-8fdi8u_312">symfony/translation</code>. Apprenez &agrave; utiliser le service <code class="code" id="-8fdi8u_313">TranslatorInterface</code> pour traduire des messages d'erreur dans vos contr&ocirc;leurs ou services. L'en-t&ecirc;te <code class="code" id="-8fdi8u_314">Accept-Language</code> envoy&eacute; par le navigateur peut &ecirc;tre utilis&eacute; pour d&eacute;terminer la langue &agrave; utiliser.</p></li></ul></li><li class="list__item" id="-8fdi8u_290"><p id="-8fdi8u_315"><span class="control" id="-8fdi8u_317">Niveau Avanc&eacute; : D&eacute;tection automatique de la langue et persistance</span></p><ul class="list _bullet" id="-8fdi8u_316"><li class="list__item" id="-8fdi8u_318"><p id="-8fdi8u_320"><span class="control" id="-8fdi8u_321">Objectif</span>: Am&eacute;liorer l'exp&eacute;rience utilisateur.</p></li><li class="list__item" id="-8fdi8u_319"><p id="-8fdi8u_322"><span class="control" id="-8fdi8u_323">Piste technique</span>: Installez le package <code class="code" id="-8fdi8u_324">i18next-browser-languagedetector</code>. Configurez-le pour qu'il d&eacute;tecte la langue du navigateur de l'utilisateur lors de sa premi&egrave;re visite. De plus, faites en sorte que le choix de langue de l'utilisateur soit sauvegard&eacute; dans le <code class="code" id="-8fdi8u_325">localStorage</code> pour qu'il persiste entre les sessions.</p></li></ul></li></ul></section><div class="last-modified">09 septembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-16.html" class="navigation-links__prev">Module 16 : React/Next avanc&eacute; : hooks avanc&eacute;s, context, Redux</a><a href="module-18.html" class="navigation-links__next">Module 18 : Temps r&eacute;el : WebSockets / SSE</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

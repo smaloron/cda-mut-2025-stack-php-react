@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE instance-profile
+        SYSTEM "https://resources.jetbrains.com/writerside/1.0/product-profile.dtd">
+
+<instance-profile id="csp"
+                 name="CDA stack PHP"
+                 start-page="module-01.md">
+
+    <toc-element topic="module-01.md"/>
+    <toc-element topic="module-02.md"/>
+    <toc-element topic="module-03.md"/>
+    <toc-element topic="module-04.md"/>
+    <toc-element topic="module-05.md"/>
+    <toc-element topic="module-06.md"/>
+    <toc-element topic="module-07.md"/>
+    <toc-element topic="module-08.md"/>
+    <toc-element topic="module-09.md"/>
+    <toc-element topic="module-10.md"/>
+    <toc-element topic="module-11.md"/>
+    <toc-element topic="module-12.md"/>
+    <toc-element topic="module-13.md"/>
+    <toc-element topic="module-14.md"/>
+    <toc-element topic="module-15.md"/>
+    <toc-element topic="module-16.md"/>
+    <toc-element topic="module-17.md"/>
+    <toc-element topic="module-18.md"/>
+    <toc-element topic="module-19.md"/>
+    <toc-element topic="module-20.md"/>
+    <toc-element topic="module-21.md"/>
+    <toc-element topic="module-22.md"/>
+    <toc-element topic="module-23.md"/>
+    <toc-element topic="module-24.md"/>
+    <toc-element topic="modul-25.md"/>
+    <toc-element topic="module-26.md"/>
+    <toc-element topic="module-27.md"/>
+    <toc-element topic="module-28.md"/>
+    <toc-element topic="module-29.md"/>
+    <toc-element topic="module-30.md"/>
+</instance-profile>
